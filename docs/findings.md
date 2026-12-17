@@ -117,3 +117,9 @@ F27. Coverage under ReVeal's rules: 98.1% vulnerable / 98.0% patched usable (p=0
      usable. Higher than PrimeVul (89.7%): FFmpeg and QEMU are the projects Devign was built on.
 F28. Identical model view (full graph): type-only 3,689 (32.1%, up to 32.6%), token bag 536 (4.7%), token sequence
      517 (4.5%); 280 of the 536 beyond the 256 textual duplicates. data edges + bag 9.5%. P-C ceiling 95.3%.
+F29. Devign, released settings, 5 seeds: accuracy 50.2 +/- 0.3, F1 66.1 +/- 0.9, P-C 0.9 +/- 1.4, P-V 96.5 +/- 5.6.
+     Seeds 1, 2, 5 predict every function vulnerable. In the two seeds that are not fully collapsed, changing only
+     the node order (PYTHONHASHSEED 0-9, identical graph and features) flips 107/732 (14.6%, seed 3) and 43/732
+     (5.9%, seed 4) test predictions; P-C ranges 1.6-3.6% (seed 3) and 0.8-1.9% (seed 4) across the 10 orders.
+     GGNNSum: 0 flips in all seeds. Devign therefore violates condition (c) of Proposition 1 (equivalent views,
+     different outputs), and its results depend on an unreported hash seed.
