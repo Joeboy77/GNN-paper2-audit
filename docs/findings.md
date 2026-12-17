@@ -76,3 +76,17 @@ F17. With these vocabularies, 121 pairs (2.9%; 2 more undecided) have identical 
      45 pairs more than the token-bag level (76). Pairwise-correct ceiling for ReVeal/Devign as published: 97.1%.
 F18. ReVeal's word2vec script defaults to training on code_train.json and code_test.json, so the embedding sees
      test functions.
+
+## RQ1 on the full PrimeVul v0.1 (224,533 functions)
+F19. Usable under ReVeal's rules: 207,337 (92.3%); 17,196 dropped. Vulnerable 89.22% usable vs benign 92.43%
+     (chi2=84.8, p=3e-20). Categories (vulnerable / benign): Joern skipped 6.26/6.94%, too large 3.68/0.35%,
+     unknown node type 0.78/0.28%, crash 7, timeout 2. 9 of 4,491 batches crashed and were rerun per function.
+F20. The gap is explained by length. Stratified by decile of length, the Mantel-Haenszel OR for being usable was
+     0.82 (p=7e-6), but the top decile spans 60-21,192 lines. With log2 length bins the OR is 1.05 (p=0.32), and
+     with project x log2 length strata (754 projects, 1,506 informative strata) 1.06 (p=0.35). Joern failure
+     OR 0.91 (p=0.18). Only the unknown-node-type case (C++ exceptions) differs: OR 1.66 (p=0.03).
+F21. The dropped set is where vulnerabilities concentrate: functions over 510 lines are 5-16% usable, and
+     vulnerable functions make up 27% of them versus 2.7% overall. Vulnerable share among dropped functions
+     3.8% vs 2.6% among kept. Evaluation on ReVeal's inputs therefore covers shorter functions than the dataset.
+F22. ReVeal as released cannot process PrimeVul without code changes: 661 functions contain ThrowStatement or
+     CFGExceptionNode, missing from type_map, and create_ggnn_data.py raises KeyError on them.
