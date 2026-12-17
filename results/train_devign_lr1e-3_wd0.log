@@ -1,0 +1,112 @@
+loaded data/ggnn/pairs/train.json: 6876 in 158s
+loaded data/ggnn/pairs/valid.json: 820 in 14s
+loaded data/ggnn/pairs/test_seed0.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed1.json: 732 in 15s
+loaded data/ggnn/pairs/test_seed2.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed3.json: 732 in 15s
+loaded data/ggnn/pairs/test_seed4.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed5.json: 732 in 15s
+loaded data/ggnn/pairs/test_seed6.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed7.json: 732 in 15s
+loaded data/ggnn/pairs/test_seed8.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed9.json: 732 in 15s
+feature size 169 edge types 5 identical-view test pairs 12
+devign_lr1e-3_wd0 seed 1 epoch 0 loss 0.6937 valid F1 0.664 best 0.664 (25s)
+devign_lr1e-3_wd0 seed 1 epoch 1 loss 0.6935 valid F1 0.476 best 0.664 (24s)
+devign_lr1e-3_wd0 seed 1 epoch 2 loss 0.6932 valid F1 0.571 best 0.664 (23s)
+devign_lr1e-3_wd0 seed 1 epoch 3 loss 0.6931 valid F1 0.667 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 1 epoch 4 loss 0.6932 valid F1 0.615 best 0.667 (23s)
+devign_lr1e-3_wd0 seed 1 epoch 5 loss 0.6931 valid F1 0.568 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 1 epoch 6 loss 0.6931 valid F1 0.562 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 1 epoch 7 loss 0.6932 valid F1 0.650 best 0.667 (23s)
+devign_lr1e-3_wd0 seed 1 epoch 8 loss 0.6931 valid F1 0.650 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 1 epoch 9 loss 0.6933 valid F1 0.591 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 1 epoch 10 loss 0.6932 valid F1 0.108 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 1 epoch 11 loss 0.6929 valid F1 0.656 best 0.667 (23s)
+devign_lr1e-3_wd0 seed 1 epoch 12 loss 0.6931 valid F1 0.563 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 1 epoch 13 loss 0.6929 valid F1 0.662 best 0.667 (24s)
+RESULT {"model": "devign_lr1e-3_wd0", "lr": 0.001, "wd": 0.0, "seed": 1, "best_valid_f1": 0.6666666666666666, "epochs": 14, "acc": 0.5, "prec": 0.5, "rec": 1.0, "f1": 0.6666666666666666, "P-C": 0.0, "P-V": 1.0, "P-B": 0.0, "P-R": 0.0, "f1_min_over_orders": 0.6666666666666666, "f1_max_over_orders": 0.6666666666666666, "pc_min_over_orders": 0.0, "pc_max_over_orders": 0.0, "functions_flipping_with_node_order": 0, "n_test": 732, "max_prob_spread": 0.0008938312530517578, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+devign_lr1e-3_wd0 seed 2 epoch 0 loss 0.6937 valid F1 0.491 best 0.491 (25s)
+devign_lr1e-3_wd0 seed 2 epoch 1 loss 0.6935 valid F1 0.494 best 0.494 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 2 loss 0.6932 valid F1 0.655 best 0.655 (23s)
+devign_lr1e-3_wd0 seed 2 epoch 3 loss 0.6931 valid F1 0.606 best 0.655 (25s)
+devign_lr1e-3_wd0 seed 2 epoch 4 loss 0.6932 valid F1 0.618 best 0.655 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 5 loss 0.6932 valid F1 0.666 best 0.666 (23s)
+devign_lr1e-3_wd0 seed 2 epoch 6 loss 0.6932 valid F1 0.657 best 0.666 (25s)
+devign_lr1e-3_wd0 seed 2 epoch 7 loss 0.6931 valid F1 0.024 best 0.666 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 8 loss 0.6933 valid F1 0.654 best 0.666 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 9 loss 0.6932 valid F1 0.667 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 10 loss 0.6931 valid F1 0.656 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 11 loss 0.6932 valid F1 0.663 best 0.667 (23s)
+devign_lr1e-3_wd0 seed 2 epoch 12 loss 0.6932 valid F1 0.632 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 13 loss 0.6931 valid F1 0.645 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 14 loss 0.6933 valid F1 0.667 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 15 loss 0.6932 valid F1 0.651 best 0.667 (23s)
+devign_lr1e-3_wd0 seed 2 epoch 16 loss 0.6931 valid F1 0.650 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 17 loss 0.6932 valid F1 0.657 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 2 epoch 18 loss 0.6931 valid F1 0.650 best 0.667 (23s)
+devign_lr1e-3_wd0 seed 2 epoch 19 loss 0.6932 valid F1 0.663 best 0.667 (24s)
+RESULT {"model": "devign_lr1e-3_wd0", "lr": 0.001, "wd": 0.0, "seed": 2, "best_valid_f1": 0.6666666666666666, "epochs": 20, "acc": 0.5, "prec": 0.5, "rec": 0.994535519125683, "f1": 0.6654478976234004, "P-C": 0.0, "P-V": 0.994535519125683, "P-B": 0.00546448087431694, "P-R": 0.0, "f1_min_over_orders": 0.6642268984446478, "f1_max_over_orders": 0.6672743846855059, "pc_min_over_orders": 0.0, "pc_max_over_orders": 0.00273224043715847, "functions_flipping_with_node_order": 5, "n_test": 732, "max_prob_spread": 0.00013774633407592773, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+devign_lr1e-3_wd0 seed 3 epoch 0 loss 0.6937 valid F1 0.353 best 0.353 (23s)
+devign_lr1e-3_wd0 seed 3 epoch 1 loss 0.6933 valid F1 0.000 best 0.353 (24s)
+devign_lr1e-3_wd0 seed 3 epoch 2 loss 0.6933 valid F1 0.526 best 0.526 (24s)
+devign_lr1e-3_wd0 seed 3 epoch 3 loss 0.6932 valid F1 0.661 best 0.661 (23s)
+devign_lr1e-3_wd0 seed 3 epoch 4 loss 0.6931 valid F1 0.177 best 0.661 (24s)
+devign_lr1e-3_wd0 seed 3 epoch 5 loss 0.6931 valid F1 0.617 best 0.661 (25s)
+devign_lr1e-3_wd0 seed 3 epoch 6 loss 0.6931 valid F1 0.546 best 0.661 (24s)
+devign_lr1e-3_wd0 seed 3 epoch 7 loss 0.6931 valid F1 0.095 best 0.661 (23s)
+devign_lr1e-3_wd0 seed 3 epoch 8 loss 0.6931 valid F1 0.647 best 0.661 (25s)
+devign_lr1e-3_wd0 seed 3 epoch 9 loss 0.6931 valid F1 0.065 best 0.661 (24s)
+devign_lr1e-3_wd0 seed 3 epoch 10 loss 0.6932 valid F1 0.019 best 0.661 (24s)
+devign_lr1e-3_wd0 seed 3 epoch 11 loss 0.6931 valid F1 0.019 best 0.661 (25s)
+devign_lr1e-3_wd0 seed 3 epoch 12 loss 0.6931 valid F1 0.024 best 0.661 (24s)
+devign_lr1e-3_wd0 seed 3 epoch 13 loss 0.6930 valid F1 0.360 best 0.661 (24s)
+RESULT {"model": "devign_lr1e-3_wd0", "lr": 0.001, "wd": 0.0, "seed": 3, "best_valid_f1": 0.6611977030352748, "epochs": 14, "acc": 0.4959016393442623, "prec": 0.4979310344827586, "rec": 0.9863387978142076, "f1": 0.6617781851512374, "P-C": 0.0, "P-V": 0.9863387978142076, "P-B": 0.00546448087431694, "P-R": 0.00819672131147541, "f1_min_over_orders": 0.6617781851512374, "f1_max_over_orders": 0.6678832116788321, "pc_min_over_orders": 0.0, "pc_max_over_orders": 0.00819672131147541, "functions_flipping_with_node_order": 12, "n_test": 732, "max_prob_spread": 0.00021278858184814453, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+devign_lr1e-3_wd0 seed 4 epoch 0 loss 0.6939 valid F1 0.000 best 0.000 (25s)
+devign_lr1e-3_wd0 seed 4 epoch 1 loss 0.6932 valid F1 0.101 best 0.101 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 2 loss 0.6932 valid F1 0.051 best 0.101 (23s)
+devign_lr1e-3_wd0 seed 4 epoch 3 loss 0.6931 valid F1 0.068 best 0.101 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 4 loss 0.6931 valid F1 0.144 best 0.144 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 5 loss 0.6931 valid F1 0.174 best 0.174 (23s)
+devign_lr1e-3_wd0 seed 4 epoch 6 loss 0.6933 valid F1 0.657 best 0.657 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 7 loss 0.6931 valid F1 0.538 best 0.657 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 8 loss 0.6932 valid F1 0.648 best 0.657 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 9 loss 0.6932 valid F1 0.112 best 0.657 (23s)
+devign_lr1e-3_wd0 seed 4 epoch 10 loss 0.6932 valid F1 0.627 best 0.657 (25s)
+devign_lr1e-3_wd0 seed 4 epoch 11 loss 0.6931 valid F1 0.509 best 0.657 (25s)
+devign_lr1e-3_wd0 seed 4 epoch 12 loss 0.6931 valid F1 0.416 best 0.657 (23s)
+devign_lr1e-3_wd0 seed 4 epoch 13 loss 0.6931 valid F1 0.369 best 0.657 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 14 loss 0.6932 valid F1 0.364 best 0.657 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 15 loss 0.6932 valid F1 0.666 best 0.666 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 16 loss 0.6931 valid F1 0.545 best 0.666 (23s)
+devign_lr1e-3_wd0 seed 4 epoch 17 loss 0.6931 valid F1 0.526 best 0.666 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 18 loss 0.6932 valid F1 0.475 best 0.666 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 19 loss 0.6933 valid F1 0.643 best 0.666 (23s)
+devign_lr1e-3_wd0 seed 4 epoch 20 loss 0.6932 valid F1 0.052 best 0.666 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 21 loss 0.6932 valid F1 0.074 best 0.666 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 22 loss 0.6931 valid F1 0.275 best 0.666 (24s)
+devign_lr1e-3_wd0 seed 4 epoch 23 loss 0.6930 valid F1 0.526 best 0.666 (23s)
+devign_lr1e-3_wd0 seed 4 epoch 24 loss 0.6924 valid F1 0.178 best 0.666 (25s)
+devign_lr1e-3_wd0 seed 4 epoch 25 loss 0.6926 valid F1 0.663 best 0.666 (23s)
+RESULT {"model": "devign_lr1e-3_wd0", "lr": 0.001, "wd": 0.0, "seed": 4, "best_valid_f1": 0.6661237785016286, "epochs": 26, "acc": 0.5, "prec": 0.5, "rec": 0.994535519125683, "f1": 0.6654478976234004, "P-C": 0.0, "P-V": 0.994535519125683, "P-B": 0.00546448087431694, "P-R": 0.0, "f1_min_over_orders": 0.6648401826484018, "f1_max_over_orders": 0.6678832116788321, "pc_min_over_orders": 0.0, "pc_max_over_orders": 0.00546448087431694, "functions_flipping_with_node_order": 6, "n_test": 732, "max_prob_spread": 0.0008351802825927734, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+devign_lr1e-3_wd0 seed 5 epoch 0 loss 0.6938 valid F1 0.592 best 0.592 (23s)
+devign_lr1e-3_wd0 seed 5 epoch 1 loss 0.6932 valid F1 0.663 best 0.663 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 2 loss 0.6932 valid F1 0.660 best 0.663 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 3 loss 0.6931 valid F1 0.594 best 0.663 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 4 loss 0.6932 valid F1 0.662 best 0.663 (23s)
+devign_lr1e-3_wd0 seed 5 epoch 5 loss 0.6932 valid F1 0.640 best 0.663 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 6 loss 0.6932 valid F1 0.667 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 7 loss 0.6932 valid F1 0.599 best 0.667 (23s)
+devign_lr1e-3_wd0 seed 5 epoch 8 loss 0.6933 valid F1 0.581 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 9 loss 0.6931 valid F1 0.664 best 0.667 (26s)
+devign_lr1e-3_wd0 seed 5 epoch 10 loss 0.6938 valid F1 0.652 best 0.667 (25s)
+devign_lr1e-3_wd0 seed 5 epoch 11 loss 0.6932 valid F1 0.667 best 0.667 (23s)
+devign_lr1e-3_wd0 seed 5 epoch 12 loss 0.6932 valid F1 0.577 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 13 loss 0.6932 valid F1 0.645 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 14 loss 0.6931 valid F1 0.663 best 0.667 (25s)
+devign_lr1e-3_wd0 seed 5 epoch 15 loss 0.6929 valid F1 0.618 best 0.667 (24s)
+devign_lr1e-3_wd0 seed 5 epoch 16 loss 0.6941 valid F1 0.664 best 0.667 (25s)
+RESULT {"model": "devign_lr1e-3_wd0", "lr": 0.001, "wd": 0.0, "seed": 5, "best_valid_f1": 0.6666666666666666, "epochs": 17, "acc": 0.49863387978142076, "prec": 0.4993141289437586, "rec": 0.994535519125683, "f1": 0.6648401826484018, "P-C": 0.00273224043715847, "P-V": 0.9918032786885246, "P-B": 0.0, "P-R": 0.00546448087431694, "f1_min_over_orders": 0.6642268984446478, "f1_max_over_orders": 0.6672760511882998, "pc_min_over_orders": 0.0, "pc_max_over_orders": 0.00819672131147541, "functions_flipping_with_node_order": 8, "n_test": 732, "max_prob_spread": 0.0005476474761962891, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+Using backend: pytorch
+
+SUMMARY devign {'acc': '0.499 ± 0.002', 'f1': '0.665 ± 0.002', 'P-C': '0.001 ± 0.001', 'P-V': '0.993 ± 0.004', 'P-B': '0.003 ± 0.003', 'P-R': '0.003 ± 0.003', 'functions_flipping_with_node_order': '6.200 ± 3.919'}
