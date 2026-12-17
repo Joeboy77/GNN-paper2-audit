@@ -1,0 +1,113 @@
+loaded data/ggnn/pairs/train.json: 6876 in 155s
+loaded data/ggnn/pairs/valid.json: 820 in 14s
+loaded data/ggnn/pairs/test_seed0.json: 732 in 17s
+loaded data/ggnn/pairs/test_seed1.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed2.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed3.json: 732 in 15s
+loaded data/ggnn/pairs/test_seed4.json: 732 in 15s
+loaded data/ggnn/pairs/test_seed5.json: 732 in 15s
+loaded data/ggnn/pairs/test_seed6.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed7.json: 732 in 16s
+loaded data/ggnn/pairs/test_seed8.json: 732 in 17s
+loaded data/ggnn/pairs/test_seed9.json: 732 in 16s
+feature size 169 edge types 5 identical-view test pairs 12
+devign seed 1 epoch 0 loss 0.6933 valid F1 0.229 best 0.229 (25s)
+devign seed 1 epoch 1 loss 0.6933 valid F1 0.471 best 0.471 (25s)
+devign seed 1 epoch 2 loss 0.6933 valid F1 0.667 best 0.667 (24s)
+devign seed 1 epoch 3 loss 0.6932 valid F1 0.667 best 0.667 (25s)
+devign seed 1 epoch 4 loss 0.6932 valid F1 0.658 best 0.667 (24s)
+devign seed 1 epoch 5 loss 0.6931 valid F1 0.535 best 0.667 (24s)
+devign seed 1 epoch 6 loss 0.6932 valid F1 0.468 best 0.667 (23s)
+devign seed 1 epoch 7 loss 0.6931 valid F1 0.292 best 0.667 (25s)
+devign seed 1 epoch 8 loss 0.6931 valid F1 0.121 best 0.667 (25s)
+devign seed 1 epoch 9 loss 0.6931 valid F1 0.306 best 0.667 (68s)
+devign seed 1 epoch 10 loss 0.6930 valid F1 0.116 best 0.667 (72s)
+devign seed 1 epoch 11 loss 0.6931 valid F1 0.468 best 0.667 (69s)
+devign seed 1 epoch 12 loss 0.6929 valid F1 0.051 best 0.667 (71s)
+RESULT {"model": "devign", "seed": 1, "best_valid_f1": 0.6666666666666666, "epochs": 13, "acc": 0.5, "prec": 0.5, "rec": 1.0, "f1": 0.6666666666666666, "P-C": 0.0, "P-V": 1.0, "P-B": 0.0, "P-R": 0.0, "f1_min_over_orders": 0.6666666666666666, "f1_max_over_orders": 0.6666666666666666, "pc_min_over_orders": 0.0, "pc_max_over_orders": 0.0, "functions_flipping_with_node_order": 0, "n_test": 732, "max_prob_spread": 0.001331329345703125, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+devign seed 2 epoch 0 loss 0.6933 valid F1 0.061 best 0.061 (71s)
+devign seed 2 epoch 1 loss 0.6932 valid F1 0.515 best 0.515 (74s)
+devign seed 2 epoch 2 loss 0.6931 valid F1 0.382 best 0.515 (72s)
+devign seed 2 epoch 3 loss 0.6931 valid F1 0.145 best 0.515 (41s)
+devign seed 2 epoch 4 loss 0.6934 valid F1 0.381 best 0.515 (25s)
+devign seed 2 epoch 5 loss 0.6931 valid F1 0.635 best 0.635 (25s)
+devign seed 2 epoch 6 loss 0.6931 valid F1 0.223 best 0.635 (23s)
+devign seed 2 epoch 7 loss 0.6932 valid F1 0.405 best 0.635 (24s)
+devign seed 2 epoch 8 loss 0.6932 valid F1 0.253 best 0.635 (24s)
+devign seed 2 epoch 9 loss 0.6931 valid F1 0.411 best 0.635 (23s)
+devign seed 2 epoch 10 loss 0.6930 valid F1 0.315 best 0.635 (24s)
+devign seed 2 epoch 11 loss 0.6930 valid F1 0.656 best 0.656 (24s)
+devign seed 2 epoch 12 loss 0.6929 valid F1 0.592 best 0.656 (25s)
+devign seed 2 epoch 13 loss 0.6930 valid F1 0.437 best 0.656 (23s)
+devign seed 2 epoch 14 loss 0.6926 valid F1 0.667 best 0.667 (24s)
+devign seed 2 epoch 15 loss 0.6930 valid F1 0.081 best 0.667 (24s)
+devign seed 2 epoch 16 loss 0.6926 valid F1 0.010 best 0.667 (24s)
+devign seed 2 epoch 17 loss 0.6924 valid F1 0.598 best 0.667 (24s)
+devign seed 2 epoch 18 loss 0.6909 valid F1 0.037 best 0.667 (24s)
+devign seed 2 epoch 19 loss 0.6903 valid F1 0.664 best 0.667 (24s)
+devign seed 2 epoch 20 loss 0.6901 valid F1 0.617 best 0.667 (24s)
+devign seed 2 epoch 21 loss 0.6819 valid F1 0.059 best 0.667 (24s)
+devign seed 2 epoch 22 loss 0.6736 valid F1 0.641 best 0.667 (24s)
+devign seed 2 epoch 23 loss 0.6436 valid F1 0.592 best 0.667 (24s)
+devign seed 2 epoch 24 loss 0.6045 valid F1 0.510 best 0.667 (24s)
+RESULT {"model": "devign", "seed": 2, "best_valid_f1": 0.6666666666666666, "epochs": 25, "acc": 0.5, "prec": 0.5, "rec": 1.0, "f1": 0.6666666666666666, "P-C": 0.0, "P-V": 1.0, "P-B": 0.0, "P-R": 0.0, "f1_min_over_orders": 0.6666666666666666, "f1_max_over_orders": 0.6666666666666666, "pc_min_over_orders": 0.0, "pc_max_over_orders": 0.0, "functions_flipping_with_node_order": 0, "n_test": 732, "max_prob_spread": 0.020834684371948242, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+devign seed 3 epoch 0 loss 0.6932 valid F1 0.192 best 0.192 (25s)
+devign seed 3 epoch 1 loss 0.6932 valid F1 0.000 best 0.192 (25s)
+devign seed 3 epoch 2 loss 0.6933 valid F1 0.014 best 0.192 (26s)
+devign seed 3 epoch 3 loss 0.6931 valid F1 0.087 best 0.192 (25s)
+devign seed 3 epoch 4 loss 0.6931 valid F1 0.000 best 0.192 (26s)
+devign seed 3 epoch 5 loss 0.6931 valid F1 0.643 best 0.643 (24s)
+devign seed 3 epoch 6 loss 0.6931 valid F1 0.000 best 0.643 (25s)
+devign seed 3 epoch 7 loss 0.6930 valid F1 0.014 best 0.643 (39s)
+devign seed 3 epoch 8 loss 0.6930 valid F1 0.019 best 0.643 (46s)
+devign seed 3 epoch 9 loss 0.6931 valid F1 0.005 best 0.643 (46s)
+devign seed 3 epoch 10 loss 0.6931 valid F1 0.056 best 0.643 (46s)
+devign seed 3 epoch 11 loss 0.6930 valid F1 0.279 best 0.643 (48s)
+devign seed 3 epoch 12 loss 0.6927 valid F1 0.024 best 0.643 (50s)
+devign seed 3 epoch 13 loss 0.6928 valid F1 0.589 best 0.643 (47s)
+devign seed 3 epoch 14 loss 0.6926 valid F1 0.550 best 0.643 (47s)
+devign seed 3 epoch 15 loss 0.6925 valid F1 0.047 best 0.643 (50s)
+RESULT {"model": "devign", "seed": 3, "best_valid_f1": 0.642605633802817, "epochs": 16, "acc": 0.5081967213114754, "prec": 0.5046439628482973, "rec": 0.8907103825136612, "f1": 0.6442687747035574, "P-C": 0.03551912568306011, "P-V": 0.855191256830601, "P-B": 0.09016393442622951, "P-R": 0.01912568306010929, "f1_min_over_orders": 0.6366307541625856, "f1_max_over_orders": 0.6471163245356794, "pc_min_over_orders": 0.01639344262295082, "pc_max_over_orders": 0.03551912568306011, "functions_flipping_with_node_order": 107, "n_test": 732, "max_prob_spread": 0.0016021132469177246, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+devign seed 4 epoch 0 loss 0.6935 valid F1 0.213 best 0.213 (26s)
+devign seed 4 epoch 1 loss 0.6932 valid F1 0.136 best 0.213 (25s)
+devign seed 4 epoch 2 loss 0.6932 valid F1 0.109 best 0.213 (26s)
+devign seed 4 epoch 3 loss 0.6931 valid F1 0.005 best 0.213 (27s)
+devign seed 4 epoch 4 loss 0.6932 valid F1 0.010 best 0.213 (25s)
+devign seed 4 epoch 5 loss 0.6931 valid F1 0.000 best 0.213 (24s)
+devign seed 4 epoch 6 loss 0.6932 valid F1 0.088 best 0.213 (24s)
+devign seed 4 epoch 7 loss 0.6931 valid F1 0.146 best 0.213 (23s)
+devign seed 4 epoch 8 loss 0.6931 valid F1 0.325 best 0.325 (25s)
+devign seed 4 epoch 9 loss 0.6930 valid F1 0.000 best 0.325 (24s)
+devign seed 4 epoch 10 loss 0.6932 valid F1 0.100 best 0.325 (24s)
+devign seed 4 epoch 11 loss 0.6931 valid F1 0.000 best 0.325 (24s)
+devign seed 4 epoch 12 loss 0.6931 valid F1 0.178 best 0.325 (24s)
+devign seed 4 epoch 13 loss 0.6927 valid F1 0.076 best 0.325 (24s)
+devign seed 4 epoch 14 loss 0.6928 valid F1 0.658 best 0.658 (25s)
+devign seed 4 epoch 15 loss 0.6925 valid F1 0.602 best 0.658 (24s)
+devign seed 4 epoch 16 loss 0.6917 valid F1 0.055 best 0.658 (25s)
+devign seed 4 epoch 17 loss 0.6908 valid F1 0.475 best 0.658 (27s)
+devign seed 4 epoch 18 loss 0.6906 valid F1 0.234 best 0.658 (25s)
+devign seed 4 epoch 19 loss 0.6823 valid F1 0.622 best 0.658 (24s)
+devign seed 4 epoch 20 loss 0.6684 valid F1 0.019 best 0.658 (25s)
+devign seed 4 epoch 21 loss 0.6402 valid F1 0.392 best 0.658 (25s)
+devign seed 4 epoch 22 loss 0.6032 valid F1 0.463 best 0.658 (24s)
+devign seed 4 epoch 23 loss 0.5665 valid F1 0.387 best 0.658 (23s)
+devign seed 4 epoch 24 loss 0.5408 valid F1 0.355 best 0.658 (24s)
+RESULT {"model": "devign", "seed": 4, "best_valid_f1": 0.6583953680727874, "epochs": 25, "acc": 0.5, "prec": 0.5, "rec": 0.9808743169398907, "f1": 0.6623616236162361, "P-C": 0.01092896174863388, "P-V": 0.9699453551912568, "P-B": 0.00819672131147541, "P-R": 0.01092896174863388, "f1_min_over_orders": 0.6617375231053605, "f1_max_over_orders": 0.6678966789667897, "pc_min_over_orders": 0.00819672131147541, "pc_max_over_orders": 0.01912568306010929, "functions_flipping_with_node_order": 43, "n_test": 732, "max_prob_spread": 0.016080200672149658, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+devign seed 5 epoch 0 loss 0.6932 valid F1 0.368 best 0.368 (24s)
+devign seed 5 epoch 1 loss 0.6932 valid F1 0.346 best 0.368 (25s)
+devign seed 5 epoch 2 loss 0.6932 valid F1 0.666 best 0.666 (26s)
+devign seed 5 epoch 3 loss 0.6934 valid F1 0.478 best 0.666 (25s)
+devign seed 5 epoch 4 loss 0.6932 valid F1 0.575 best 0.666 (24s)
+devign seed 5 epoch 5 loss 0.6931 valid F1 0.620 best 0.666 (24s)
+devign seed 5 epoch 6 loss 0.6931 valid F1 0.649 best 0.666 (25s)
+devign seed 5 epoch 7 loss 0.6930 valid F1 0.262 best 0.666 (23s)
+devign seed 5 epoch 8 loss 0.6932 valid F1 0.661 best 0.666 (25s)
+devign seed 5 epoch 9 loss 0.6931 valid F1 0.557 best 0.666 (25s)
+devign seed 5 epoch 10 loss 0.6931 valid F1 0.646 best 0.666 (25s)
+devign seed 5 epoch 11 loss 0.6930 valid F1 0.594 best 0.666 (23s)
+devign seed 5 epoch 12 loss 0.6929 valid F1 0.505 best 0.666 (24s)
+RESULT {"model": "devign", "seed": 5, "best_valid_f1": 0.6661237785016286, "epochs": 13, "acc": 0.5, "prec": 0.5, "rec": 1.0, "f1": 0.6666666666666666, "P-C": 0.0, "P-V": 1.0, "P-B": 0.0, "P-R": 0.0, "f1_min_over_orders": 0.6666666666666666, "f1_max_over_orders": 0.6666666666666666, "pc_min_over_orders": 0.0, "pc_max_over_orders": 0.0, "functions_flipping_with_node_order": 0, "n_test": 732, "max_prob_spread": 0.004969239234924316, "identical_view_pairs": 12, "identical_view_pairs_with_different_prediction": 0}
+Using backend: pytorch
+
+SUMMARY devign {'acc': '0.502 ± 0.003', 'f1': '0.661 ± 0.009', 'P-C': '0.009 ± 0.014', 'P-V': '0.965 ± 0.056', 'P-B': '0.020 ± 0.035', 'P-R': '0.006 ± 0.008', 'functions_flipping_with_node_order': '30.000 ± 41.948'}
