@@ -1,0 +1,56 @@
+# Paper 2 findings (PrimeVul v0.1 paired, Joern 0.2.5 as bundled with ReVeal)
+
+## Setup and reproducibility
+F1. ReVeal bundles Joern 0.2.5 (fuzzyc parser, Gradle build). `gradle deploy` fails on a modern system
+    (Python distutils step); only `gradle jar copyToLib` plus manually copying ANTLR/commons jars gives a working
+    joern-parse. Dockerfile: docker/joern025.Dockerfile.
+F2. Joern 0.2.5 silently produces no output when given a single file (it only parses files found by walking a
+    directory). Run on a whole folder, it aborts on the first crashing file (train_p01452_1.c): 5,633 of 9,408
+    functions were never parsed and no error marks them. We therefore run one directory per function (scripts/run_joern.sh).
+F3. PrimeVul v0.1 as released: train 175,797 (4,862 vulnerable), valid 23,948 (593), test 24,788 (549);
+    paired files hold 4,704 pairs, 4,685 of which have opposite labels and the same commit. The paper reports
+    6,968 vulnerable / 228,800 benign / 5,480 pairs; v0.1 is smaller by design.
+
+## Model view (from ReVeal create_ggnn_data.py and Devign data_loader/model.py)
+F4. full_graph keeps only statement-level (CFG) nodes; expression nodes are dropped. Node feature = one-hot of 69
+    node types + mean of word2vec vectors over nltk tokens of the statement (169 values). 12 edge types, directed,
+    duplicates kept; no reverse edges. Nodes with no kept edge are removed. Functions with no output, 0 or >=500
+    kept nodes, or no edges are dropped without a count.
+F5. Mean of word vectors is order-free: token reorderings within a statement are invisible; out-of-vocabulary
+    tokens become zero vectors but still count in the mean.
+F6. Devign's readout (1-D convolution over node sequence) depends on node order, which comes from iterating a
+    Python set of string keys (hash-seed dependent). ReVeal's GGNNSum readout is a sum and is order-free.
+    Experiment pending.
+F7. ReVeal's type_map lacks ThrowStatement and CFGExceptionNode; create_ggnn_data.py would raise KeyError on such
+    functions.
+
+## RQ1: coverage on PrimeVul pairs (9,408 functions)
+F8. Usable under ReVeal's rules: 8,443 (89.7%). Joern skipped the function: 555 (only 73 printed a parse error);
+    too large (>=500 statements): 330; unknown node type: 72; timeout: 5; crash: 3. Vulnerable 89.9% vs
+    patched 89.6% usable. Pairs with both sides usable: 4,214 (89.6%).
+F9. ReVeal's control / data / control+data graphs keep all nodes, so 1,831 of 4,214 pairs (43%) exceed the
+    500-node limit; only 2,383 pairs remain.
+F10. Silent partial parses: among usable functions, 612 (7.2%) have fewer than 75% of code lines covered by any
+    Joern node, 127 (1.5%) fewer than 50%, and 68 (0.8%) have their last node before the middle of the function.
+
+## RQ2: pair-level view equivalence (4,214 pairs, no pair has identical source)
+F11. Identical model view, full graph: type-only 796 proven (18.9%; up to 19.8% with 38 undecided);
+     type+token bag (any word2vec) 76 (1.8%); type+token sequence 66 (1.6%).
+     Pairwise-correct ceiling for ReVeal/Devign as published: 98.2%. data edges + bag: 159/2,382 (6.7%).
+     This contradicts ReVeal's claim that distinct inputs always give distinct feature vectors.
+F12. The 76 invisible fixes: header/initializer list 18, preprocessor 12, comments 2, braces 1, token order
+     within a statement 10, real body changes 33 (manual reading, results/rq2_identical_full_bag.txt).
+F13. In 44 of 76 the changed lines carry no Joern node at all (construction failure); in 19 all changed lines
+     have nodes but the view discards them (information-preservation failure); 4 mixed; 9 change no code line.
+     In 19 of 76, Joern's last node lies before the middle of the function.
+F14. Some invisible changes are real fixes (bounds check moved before access in && chains: #3, #5, #43, #64;
+     argument order #11, #32; blockLocalFileAccess false->true #53; host check in #else #1). Others are not
+     security changes in this function (comment, braces, rename): PrimeVul label noise.
+F15. PrimeVul data defect: in #12, #15, #30, #33 the "patched" function contains both the old and the new
+     signature line.
+
+## Pending
+- Feature-level equality with a trained word2vec (OOV effect).
+- Devign node-order experiment (F6).
+- Coverage on the full PrimeVul splits (label bias between vulnerable and benign functions).
+- VulnPatchPairs; invariance under Risse and Böhme's 11 transformations; RQ3 training.
