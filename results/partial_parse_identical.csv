@@ -1,0 +1,77 @@
+pair,seq,changed_code_lines,with_nodes,func_lines,last_node_line,verdict
+test_p00026,1,1,0,118,117,changed lines have NO nodes
+test_p00065,1,4,0,1844,28,changed lines have NO nodes
+test_p00083,0,2,2,29,28,all changed lines have nodes
+test_p00152,1,2,0,1828,28,changed lines have NO nodes
+test_p00265,0,2,2,14,13,all changed lines have nodes
+test_p00315,1,2,2,24,22,all changed lines have nodes
+test_p00330,1,1,0,36,35,changed lines have NO nodes
+test_p00337,1,2,0,761,760,changed lines have NO nodes
+train_p00056,1,4,0,76,2,changed lines have NO nodes
+train_p00133,0,2,2,122,121,all changed lines have nodes
+train_p00223,0,2,2,15,14,all changed lines have nodes
+train_p00300,1,1,1,11,10,all changed lines have nodes
+train_p00390,1,4,0,516,328,changed lines have NO nodes
+train_p01017,1,2,0,84,3,changed lines have NO nodes
+train_p01076,1,1,1,37,36,all changed lines have nodes
+train_p01158,1,0,0,51,50,no changed code lines
+train_p01219,1,4,4,18,17,all changed lines have nodes
+train_p01298,1,2,0,860,13,changed lines have NO nodes
+train_p01303,1,2,2,36,35,all changed lines have nodes
+train_p01318,1,4,0,7,6,changed lines have NO nodes
+train_p01359,1,0,0,40,38,no changed code lines
+train_p01405,1,2,0,18,16,changed lines have NO nodes
+train_p01473,1,0,0,16,15,no changed code lines
+train_p01475,1,3,2,14,13,some changed lines have nodes
+train_p01484,1,9,0,14,13,changed lines have NO nodes
+train_p01609,1,6,0,100,66,changed lines have NO nodes
+train_p01709,1,1,0,119,118,changed lines have NO nodes
+train_p01712,1,0,0,14,13,no changed code lines
+train_p01728,0,2,0,187,186,changed lines have NO nodes
+train_p01747,1,1,1,4,3,all changed lines have nodes
+train_p01760,1,4,0,82,81,changed lines have NO nodes
+train_p01775,0,2,0,20,15,changed lines have NO nodes
+train_p01816,1,1,1,6,5,all changed lines have nodes
+train_p01908,1,5,0,12,4,changed lines have NO nodes
+train_p01927,1,12,0,18,7,changed lines have NO nodes
+train_p01942,1,15,0,122,41,changed lines have NO nodes
+train_p02067,1,3,0,15,14,changed lines have NO nodes
+train_p02068,1,3,0,73,72,changed lines have NO nodes
+train_p02137,1,6,0,123,6,changed lines have NO nodes
+train_p02166,1,2,0,414,405,changed lines have NO nodes
+train_p02219,1,2,0,1821,28,changed lines have NO nodes
+train_p02367,1,0,0,13,8,no changed code lines
+train_p02533,0,2,2,150,149,all changed lines have nodes
+train_p02534,1,2,0,356,355,changed lines have NO nodes
+train_p02539,0,3,0,108,107,changed lines have NO nodes
+train_p02694,1,4,0,273,271,changed lines have NO nodes
+train_p02717,1,0,0,342,341,no changed code lines
+train_p02731,1,0,0,56,55,no changed code lines
+train_p02742,1,5,0,139,5,changed lines have NO nodes
+train_p02853,1,0,0,357,356,no changed code lines
+train_p02937,1,3,0,167,5,changed lines have NO nodes
+train_p03055,1,19,0,210,10,changed lines have NO nodes
+train_p03078,1,2,0,12,12,changed lines have NO nodes
+train_p03082,1,2,0,43,42,changed lines have NO nodes
+train_p03121,1,2,2,4,3,all changed lines have nodes
+train_p03173,1,4,0,267,266,changed lines have NO nodes
+train_p03276,1,20,18,172,171,some changed lines have nodes
+train_p03278,1,17,0,158,13,changed lines have NO nodes
+train_p03328,1,8,0,177,173,changed lines have NO nodes
+train_p03329,1,11,0,1552,1551,changed lines have NO nodes
+train_p03335,1,2,2,14,13,all changed lines have nodes
+train_p03366,1,7,1,191,187,some changed lines have nodes
+train_p03403,1,3,0,26,5,changed lines have NO nodes
+train_p03572,0,2,2,32,30,all changed lines have nodes
+train_p03587,1,4,2,31,30,some changed lines have nodes
+train_p03593,1,0,0,64,63,no changed code lines
+train_p03770,1,2,2,7,6,all changed lines have nodes
+train_p03783,0,2,2,58,57,all changed lines have nodes
+valid_p00069,1,6,0,122,6,changed lines have NO nodes
+valid_p00075,1,6,0,102,6,changed lines have NO nodes
+valid_p00081,1,9,0,94,93,changed lines have NO nodes
+valid_p00184,1,6,0,45,4,changed lines have NO nodes
+valid_p00264,1,4,0,198,36,changed lines have NO nodes
+valid_p00283,1,2,2,19,18,all changed lines have nodes
+valid_p00303,1,2,0,72,71,changed lines have NO nodes
+valid_p00465,1,2,2,3,2,all changed lines have nodes
