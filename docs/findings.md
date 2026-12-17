@@ -127,3 +127,20 @@ F30. Devign with lr 1e-3 and no weight decay also collapses on PrimeVul pairs: a
      P-V 99.3 +/- 0.4, P-C 0.1 +/- 0.1. Node-order flips 0, 5, 12, 6, 8 of 732 (4 of 5 seeds). Across all ten
      Devign runs, 6 change predictions under node order alone; GGNNSum changes none. Pair-level training gives
      Devign too little signal; a non-collapsed Devign needs function-level training (RQ3).
+
+## Invariance: Risse and Bohme's transformations (VulnPatchPairs version of transformations.py), 2,298 usable test functions
+F31. ReVeal's view is unchanged (token bag and sequence) under appending a comment (tf05), inserting whitespace
+     (tf07), and appending a benign or vulnerable training function as a comment (tf10, tf13): 100%. Risse and
+     Bohme report comment insertion of training code among the most damaging changes for transformer models;
+     the graph view is immune by construction. tf09 (remove comments) is a no-op on all 2,298 functions:
+     VulnPatchPairs contains no comments.
+F32. Dead-code transformations always change the view: append dead function tf04 (2.3% identical, 3.0% dropped
+     as too large), move body into helper tf06 (8.0%), insert call plus helper tf08 (0%, 0.6% dropped). ReVeal's
+     inputGeneration keeps every function in the file, so an appended unused function becomes part of the graph.
+F33. Three transformations are not semantics-preserving as implemented: tf02 ("reorder parameters") rebuilds the
+     function as head + parameters + code.split(")")[1], deleting the body after the next ')': median transformed
+     length 18% of the original; 1,364 of 1,511 changed functions lose more than half their text. tf01 ("rename
+     parameters") renames `void` in `f(void)` everywhere, including the return type, giving invalid C
+     (5.1% become unparseable). tf03 ("rename function") uses str.replace, renaming other identifiers that
+     contain the name (net_init_tap_one -> qo_one).
+F34. tf12 (remove newlines and tabs) changes 12.2% of views; joining lines breaks preprocessor directives.
