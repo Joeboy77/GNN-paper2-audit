@@ -65,3 +65,14 @@ F17. With these vocabularies, 121 pairs (2.9%; 2 more undecided) have identical 
      45 pairs more than the token-bag level (76). Pairwise-correct ceiling for ReVeal/Devign as published: 97.1%.
 F18. ReVeal's word2vec script defaults to training on code_train.json and code_test.json, so the embedding sees
      test functions.
+
+## RQ2 at feature level (word2vec)
+F16. ReVeal trains word2vec on whitespace-split code (word2vec_train.py, min_count=1, 100 dims) but builds
+     node features from nltk tokens (create_ggnn_data.py). On the 4,214 PrimeVul pairs, 10.6% of statement tokens
+     have no vector with a train-only vocabulary (9.9% with ReVeal's default of training on train+test), and 1.7%
+     of statements have no token with a vector, so their text part is the zero vector.
+F17. With these vocabularies, 121 pairs (2.9%; 2 more undecided) have identical node features and graph for the
+     vulnerable and patched function (train-only vocabulary); 119 (+1) with the all-splits vocabulary.
+     45 pairs more than the token-bag level (76). Pairwise-correct ceiling for ReVeal/Devign as published: 97.1%.
+F18. ReVeal's word2vec script defaults to training on code_train.json and code_test.json, so the embedding sees
+     test functions.
