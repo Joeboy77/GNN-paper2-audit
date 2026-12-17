@@ -1,0 +1,1347 @@
+
+==========================================================================================
+#1 test_p00026  e2guardian  CVE-2021-44273  ['CWE-295']
+https://github.com/e2guardian/e2guardian/commit/eae46a7e2a57103aadca903c4a24cca94dc502a2
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -94,2 +94,6 @@
+     SSL_set_tlsext_host_name(ssl, hostname.c_str());
++#if OPENSSL_VERSION_NUMBER < 0x10100000L
++#else
++  X509_VERIFY_PARAM_set1_host(SSL_get0_param(ssl),hostname.c_str(),0);
++#endif
+ 
+
+==========================================================================================
+#2 test_p00065  mruby  CVE-2022-1427  ['CWE-703']
+https://github.com/mruby/mruby/commit/a4d97934d51cb88954cc49161dc1d151f64afb6b
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -553,6 +553,3 @@
+       }
+-      if (target_class->flags & MRB_FL_CLASS_IS_PREPENDED) {
+-        target_class = mrb_vm_ci_target_class(ci);
+-      }
+-      else if (target_class->tt == MRB_TT_MODULE) {
++      if ((target_class->flags & MRB_FL_CLASS_IS_PREPENDED) || target_class->tt == MRB_TT_MODULE) {
+         target_class = mrb_vm_ci_target_class(ci);
+
+==========================================================================================
+#3 test_p00083  vim  CVE-2022-0407  ['CWE-787']
+https://github.com/vim/vim/commit/44db8213d38c39877d2148eff6a72f4beccfb94e
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -20,3 +20,3 @@
+ 
+-	while (VIM_ISWHITE(*(bd->textstart + s - 1)) && s > 0)
++	while (s > 0 && VIM_ISWHITE(*(bd->textstart + s - 1)))
+ 	{
+
+==========================================================================================
+#4 test_p00152  mruby  CVE-2022-1212  ['CWE-288']
+https://github.com/mruby/mruby/commit/3cf291f72224715942beaf8553e42ba8891ab3c6
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1071,5 +1071,5 @@
+             ci = cipop(mrb);
++            mrb->exc = (struct RObject*)break_new(mrb, RBREAK_TAG_BREAK, proc, v);
+             mrb_gc_arena_restore(mrb, ai);
+             mrb->c->vmexec = FALSE;
+-            mrb->exc = (struct RObject*)break_new(mrb, RBREAK_TAG_BREAK, proc, v);
+             mrb->jmp = prev_jmp;
+
+==========================================================================================
+#5 test_p00265  linux  CVE-2022-3170  ['CWE-125']
+https://github.com/torvalds/linux/commit/5934d9a0383619c14df91af8fd76261dc3de2f5f
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -8,3 +8,3 @@
+ 	h = MULTIPLIER * h + id->subdevice;
+-	for (i = 0; id->name[i] && i < SNDRV_CTL_ELEM_ID_NAME_MAXLEN; i++)
++	for (i = 0; i < SNDRV_CTL_ELEM_ID_NAME_MAXLEN && id->name[i]; i++)
+ 		h = MULTIPLIER * h + id->name[i];
+
+==========================================================================================
+#6 test_p00315  ghostpdl  CVE-2016-10317  ['CWE-119']
+http://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=362ec9daadb9992b0def3520cd1dc6fa52edd1c4
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,2 @@
+-fill_threshhold_buffer(byte *dest_strip, byte *src_strip, int src_width,
++fill_threshold_buffer(byte *dest_strip, byte *src_strip, int src_width,
+                        int left_offset, int left_width, int num_tiles,
+
+==========================================================================================
+#7 test_p00330  xserver  CVE-2018-14665  ['CWE-863']
+https://gitlab.freedesktop.org/xorg/xserver/commit/da15c7413916f754708c62c2089265528cd661e2
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -4,2 +4,4 @@
+ 
++    /* the format string below is controlled by the user,
++       this code should never be called with elevated privileges */
+     if (asprintf(&logFileName, fname, idstring) == -1)
+
+==========================================================================================
+#8 test_p00337  vim  CVE-2022-3099  ['CWE-416']
+https://github.com/vim/vim/commit/35d21c6830fc2d68aca838424a0e786821c5891c
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -452,3 +452,3 @@
+ 		    // or ":for".
+-		    if (breakpoint != NULL)
++		    if (breakpoint != NULL && lines_ga.ga_len > current_line)
+ 		    {
+
+==========================================================================================
+#9 train_p00056  savannah  CVE-2019-9923  ['CWE-476']
+https://git.savannah.gnu.org/cgit/tar.git/commit/?id=cb07844454d8cc9fb21f53ace75975f91185a120
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -27,2 +27,4 @@
+             b = find_next_block ();                                 \
++           if (!b)                                                 \
++             FATAL_ERROR ((0, 0, _("Unexpected EOF in archive"))); \
+             src = b->buffer;                                        \
+@@ -39,2 +41,4 @@
+        blk = find_next_block ();
++      if (!blk)
++        FATAL_ERROR ((0, 0, _("Unexpected EOF in archive")));
+        p = blk->buffer;
+
+==========================================================================================
+#10 train_p00133  enlightment  CVE-2016-3993  ['CWE-119']
+https://git.enlightenment.org/legacy/imlib2.git/commit/?id=ce94edca1ccfbe314cb7cd9453433fad404ec7ef
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -93,3 +93,3 @@
+                    for (xx = x + 1, ww = 1;
+-                       (T(xx, y).used & T_USED) && (xx < tw); xx++, ww++);
++                       (xx < tw) && (T(xx, y).used & T_USED); xx++, ww++);
+                    xww = x + ww;
+
+==========================================================================================
+#11 train_p00223  linux  CVE-2012-4467  ['CWE-399']
+https://github.com/torvalds/linux/commit/ed6fe9d614fc1bca95eb8c0ccd0e92db00ef9d5d
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -11,3 +11,3 @@
+  	if (!err)
+-		err = compat_put_timespec(up, &kts);
++		err = compat_put_timespec(&kts, up);
+  
+
+==========================================================================================
+#12 train_p00300  linux  CVE-2013-3301  ['CWE-703']
+https://github.com/torvalds/linux/commit/6a76f8c0ab19f215af2a3442870eeb5f0e81998d
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,3 @@
+ ftrace_regex_lseek(struct file *file, loff_t offset, int whence)
++ftrace_filter_lseek(struct file *file, loff_t offset, int whence)
+  {
+
+==========================================================================================
+#13 train_p00390  linux  CVE-2014-2889  ['CWE-189']
+https://github.com/torvalds/linux/commit/a03ffcf873fe0f2565386ca8ef832144c42e67fa
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -450,4 +450,4 @@
+  				if (filter[i].jt != 0) {
+-					if (filter[i].jf)
+-						t_offset += is_near(f_offset) ? 2 : 6;
++					if (filter[i].jf && f_offset)
++						t_offset += is_near(f_offset) ? 2 : 5;
+  					EMIT_COND_JMP(t_op, t_offset);
+
+==========================================================================================
+#14 train_p01017  Espruino  CVE-2018-11591  ['CWE-476']
+https://github.com/espruino/Espruino/commit/b6d362f6a1f2de0b3e7604848116efb509196bf4
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -36,3 +36,3 @@
+    else if (jsvIsArrayBufferName(var)) jsiConsolePrintf("ArrayBufferName[%d] ", jsvGetInteger(var));
+-  else if (jsvIsArrayBuffer(var)) jsiConsolePrintf("%s ", jswGetBasicObjectName(var)); // way to get nice name
++  else if (jsvIsArrayBuffer(var)) jsiConsolePrintf("%s ", jswGetBasicObjectName(var)?jswGetBasicObjectName(var):"unknown ArrayBuffer"); // way to get nice name
+    else if (jsvIsString(var)) {
+
+==========================================================================================
+#15 train_p01076  linux  CVE-2017-18193  ['CWE-119']
+https://github.com/torvalds/linux/commit/dad48e73127ba10279ea33e6dbc8d3905c4d31c0
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,3 @@
+ bool f2fs_init_extent_tree(struct inode *inode, struct f2fs_extent *i_ext)
++static bool __f2fs_init_extent_tree(struct inode *inode, struct f2fs_extent *i_ext)
+  {
+
+==========================================================================================
+#16 train_p01158  libarchive  CVE-2019-11463  ['CWE-399']
+https://github.com/libarchive/libarchive/commit/ba641f73f3d758d9032b3f0e5597a9c6e593a505
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -12,3 +12,3 @@
+  
+-#if HAVA_LZMA_H && HAVE_LIBLZMA
++#if HAVE_LZMA_H && HAVE_LIBLZMA
+      if (zip->zipx_lzma_valid) {
+
+==========================================================================================
+#17 train_p01219  linux  CVE-2018-7191  ['CWE-476']
+https://github.com/torvalds/linux/commit/0ad646c81b2182f7fa67ec0c8c825e0ee165696d
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,4 +1,4 @@
+ static int dev_get_valid_name(struct net *net,
+-			      struct net_device *dev,
+-			      const char *name)
++int dev_get_valid_name(struct net *net, struct net_device *dev,
++		       const char *name)
+  {
+
+==========================================================================================
+#18 train_p01298  Chrome  CVE-2011-2834  ['CWE-399']
+https://github.com/chromium/chromium/commit/3a766e0115e9799db766a88554b9ab12ee5bf2a4
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -237,2 +237,3 @@
+                                      (char *) op->value4, (char *)op->value5);
++                        ctxt->error = XPATH_UNDEF_PREFIX_ERROR;
+                          return (total);
+@@ -285,2 +286,3 @@
+                                      (char *)op->value4, (char *)op->value5);
++                            ctxt->error = XPATH_UNDEF_PREFIX_ERROR;
+                              return (total);
+
+==========================================================================================
+#19 train_p01303  Chrome  CVE-2011-2806  ['CWE-119']
+https://github.com/chromium/chromium/commit/01e4ee2fda0a5e57a8d0c8cb829022eb84fdff12
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -31,4 +31,5 @@
+  
+-    if (style->position() == RelativePosition)
++    if (style->position() == RelativePosition) {
+          return cssValuePool().createValue(l);
++    }
+  
+
+==========================================================================================
+#20 train_p01318  Chrome  CVE-2011-3961  ['CWE-362']
+https://github.com/chromium/chromium/commit/b712795852f9d6073e062680e280634290c4ba5d
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -2,4 +2,8 @@
+      : m_font(font)
++    , m_normalizedBufferLength(0)
+      , m_run(run)
+      , m_wordSpacingAdjustment(font->wordSpacing())
++    , m_padding(0)
++    , m_padPerWordBreak(0)
++    , m_padError(0)
+      , m_letterSpacing(font->letterSpacing())
+
+==========================================================================================
+#21 train_p01359  Chrome  CVE-2012-5155  ['CWE-264']
+https://github.com/chromium/chromium/commit/0d7717faeaef5b72434632c95c78bee4883e2573
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -27,3 +27,3 @@
+  #endif
+-#if defined(OS_MAC)
++#if defined(OS_MACOSX)
+    if (dir_type != base::DIR_EXE && dir_type != base::DIR_MODULE &&
+
+==========================================================================================
+#22 train_p01405  Chrome  CVE-2017-5101  ['CWE-20']
+https://github.com/chromium/chromium/commit/29734f46c6dc9362783091180c2ee279ad53637f
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -10,3 +10,3 @@
+        task_id(task_id),
+-      output_shm(base::SharedMemoryHandle(), 0, true),  // dummy
++      output_shm(base::subtle::PlatformSharedMemoryRegion(), 0, true),  // dummy
+        exif_shm(nullptr) {
+
+==========================================================================================
+#23 train_p01473  Chrome  CVE-2018-20073  ['CWE-200']
+https://github.com/chromium/chromium/commit/2f01a0cb03732fdb982dd42786d95736322d2241
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -7,2 +7,3 @@
+ //// attributes so there is no need to set them.
++#if !defined(OS_CHROMEOS)
+    base::ScopedBlockingCall scoped_blocking_call(base::BlockingType::MAY_BLOCK);
+@@ -14,2 +15,3 @@
+    }
++#endif  // !defined(OS_CHROMEOS)
+    return true;
+
+==========================================================================================
+#24 train_p01475  Chrome  CVE-2018-6169  ['CWE-20']
+https://github.com/chromium/chromium/commit/303d78445257d1eec726c4ebadb3517cb16c8c09
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -11,3 +11,4 @@
+        scroll_view_(NULL),
+-      handled_result_(false) {
++      handled_result_(false),
++      install_button_enabled_(false) {
+    InitView();
+
+==========================================================================================
+#25 train_p01484  Chrome  CVE-2018-6134  ['CWE-200']
+https://github.com/chromium/chromium/commit/87e204e0aaf7445afbd0d50af6849d857517ae70
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -5,6 +5,7 @@
+      const WebVector<WebServerTimingInfo>& server_timing)
+-    : PerformanceResourceTiming(info ? info->InitialURL().GetString() : "",
+-                                "navigation",
+-                                time_origin,
+-                                server_timing),
++    : PerformanceResourceTiming(
++          info ? info->FinalResponse().Url().GetString() : "",
++          "navigation",
++          time_origin,
++          server_timing),
+        ContextClient(frame),
+
+==========================================================================================
+#26 train_p01609  savannah  CVE-2019-13638  ['CWE-78']
+https://git.savannah.gnu.org/cgit/patch.git/commit/?id=3fcd042d26d70856e826a42b5f93dc4854d80bf0
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -75,5 +75,2 @@
+  	  }
+-	sprintf (buf, "%s %s%s", editor_program,
+-		 verbosity == VERBOSE ? "" : "- ",
+-		 outname);
+  	fflush (stdout);
+@@ -86,3 +83,4 @@
+  	    dup2 (tmpfd, 0);
+-	    execl ("/bin/sh", "sh", "-c", buf, (char *) 0);
++	    assert (outname[0] != '!' && outname[0] != '-');
++	    execlp (editor_program, editor_program, "-", outname, (char  *) NULL);
+  	    _exit (2);
+
+==========================================================================================
+#27 train_p01709  pupnp-code  CVE-2016-6255  ['CWE-284']
+https://github.com/mjg59/pupnp-code/commit/be0a01bdb83395d9f3a5ea09c1308a4f1a972cbd
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -26,2 +26,3 @@
+  	} else {
++#ifdef UPNP_ENABLE_POST_WRITE
+  		Fp = fopen(filename, "wb");
+@@ -29,2 +30,5 @@
+  			return HTTP_UNAUTHORIZED;
++#else
++		return HTTP_NOT_FOUND;
++#endif
+  	}
+
+==========================================================================================
+#28 train_p01712  linux  CVE-2006-5331  ['CWE-19']
+https://github.com/torvalds/linux/commit/6c4841c2b6c32a134f9f36e5e08857138cc12b10
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -2,3 +2,2 @@
+  {
+-#if !defined(CONFIG_ALTIVEC)
+  	if (user_mode(regs)) {
+@@ -9,3 +8,3 @@
+  	}
+-#endif
++
+  	printk(KERN_EMERG "Unrecoverable VMX/Altivec Unavailable Exception "
+
+==========================================================================================
+#29 train_p01728  OpenSC  CVE-2019-15946  ['CWE-119']
+https://github.com/OpenSC/OpenSC/commit/a3fc7693f3a035a8a7921cffb98432944bb42740
+same under seq: 0   type-only: U
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -80,3 +80,3 @@
+  			if ((entry->flags & SC_ASN1_UNSIGNED)
+-			 && obj[0] == 0x00 && objlen > 1) {
++					&& objlen > 1 && obj[0] == 0x00) {
+  				objlen--;
+
+==========================================================================================
+#30 train_p01747  Chrome  CVE-2011-2830  ['CWE-399']
+https://github.com/chromium/chromium/commit/08b630e66e042af3fe80015509b3238c2679ea40
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,3 @@
+ bool RenderMenuList::multiple()
++bool RenderMenuList::multiple() const
+  {
+
+==========================================================================================
+#31 train_p01760  Chrome  CVE-2013-0843  ['CWE-119']
+https://github.com/chromium/chromium/commit/f96f1f27d9bc16b1a045c4fb5c8a8a82f73ece59
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -45,5 +45,6 @@
+  
++  // frame size to use for 96kHz, 48kHz and 44.1kHz.
+  
+-  if (sample_rate == 48000) {
+-    buffer_size = 480;
++  if (sample_rate == 96000 || sample_rate == 48000) {
++    buffer_size = (sample_rate / 100);
+    } else {
+
+==========================================================================================
+#32 train_p01775  Chrome  CVE-2019-5824  ['CWE-119']
+https://github.com/chromium/chromium/commit/cfb022640b5eec337b06f88a485487dc92ca1ac1
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -15,3 +15,3 @@
+    media_stream_manager_->OpenDevice(
+-      render_process_id_, render_frame_id_, page_request_id, requester_id_,
++      render_process_id_, render_frame_id_, requester_id_, page_request_id,
+        device_id, type, std::move(salt_and_origin), std::move(callback),
+
+==========================================================================================
+#33 train_p01816  qemu  CVE-2014-9718  ['CWE-399']
+http://git.qemu.org/?p=qemu.git;a=commitdiff;h=3251bdcf1c67427d964517053c3d185b46e618e8
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,7 @@
+ static int bmdma_prepare_buf(IDEDMA *dma, int is_write)
++/**
++ * Return the number of bytes successfully prepared.
++ * -1 on error.
++ */
++static int32_t bmdma_prepare_buf(IDEDMA *dma, int is_write)
+  {
+
+==========================================================================================
+#34 train_p01908  optee_os  CVE-2019-1010294  ['CWE-189']
+https://github.com/OP-TEE/optee_os/commit/7e768f8a473409215fe3fff8f6e31f8a3a0103c6
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -7,4 +7,8 @@
+  
+-	if (mobj)
+-		memset(mobj_get_va(mobj, 0), 0, size);
++	if (mobj) {
++		size_t granularity = BIT(tee_mm_sec_ddr.shift);
++
++		/* Round up to allocation granularity size */
++		memset(mobj_get_va(mobj, 0), 0, ROUNDUP(size, granularity));
++	}
+  	return mobj;
+
+==========================================================================================
+#35 train_p01927  Espruino  CVE-2018-11590  ['CWE-190']
+https://github.com/espruino/Espruino/commit/a0d7f432abee692402c00e8b615ff5982dde9780
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -8,10 +8,10 @@
+ #elif defined(LINUX)
+-  // On linux, we set STACK_BASE from `main`.
+-  char ptr; // this is on the stack
+-  extern void *STACK_BASE;
+-  uint32_t count =  (uint32_t)((size_t)STACK_BASE - (size_t)&ptr);
+-  return 1000000 - count; // give it 1 megabyte of stack
+-#else
+-  // stack depth seems pretty platform-specific :( Default to a value that disables it
+-  return 1000000; // no stack depth check on this platform
++   char ptr; // this is on the stack
++   extern void *STACK_BASE;
++   uint32_t count =  (uint32_t)((size_t)STACK_BASE - (size_t)&ptr);
++  const uint32_t max_stack = 1000000; // give it 1 megabyte of stack
++  if (count>max_stack) return 0;
++  return max_stack - count;
++ #else
++   return 1000000; // no stack depth check on this platform
+ #endif
+
+==========================================================================================
+#36 train_p01942  libpcap  CVE-2019-15163  ['CWE-476']
+https://github.com/the-tcpdump-group/libpcap/commit/437b273761adedcbd880f714bfa44afeec186a31
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -29,4 +29,2 @@
+ 
+-	// This call should change the current thread to the selected user.
+-	// I didn't test it.
+ 	if (ImpersonateLoggedOnUser(Token) == 0)
+@@ -64,8 +62,8 @@
+ 	char *user_password;
+-#ifdef HAVE_GETSPNAM
+-	struct spwd *usersp;
+-#endif
+-
+-	// This call is needed to get the uid
+-	if ((user = getpwnam(username)) == NULL)
++ #ifdef HAVE_GETSPNAM
++ 	struct spwd *usersp;
++ #endif
++	char *crypt_password;
++ 
++ 	if ((user = getpwnam(username)) == NULL)
+ 	{
+@@ -76,3 +74,2 @@
+ #ifdef HAVE_GETSPNAM
+-	// This call is needed to get the password; otherwise 'x' is returned
+ 	if ((usersp = getspnam(username)) == NULL)
+@@ -94,9 +91,15 @@
+ 	 */
+-	user_password = user->pw_passwd;
+-#endif
+-
+-	if (strcmp(user_password, (char *) crypt(password, user_password)) != 0)
++ 	user_password = user->pw_passwd;
++ #endif
++ 
++	crypt_password = crypt(password, user_password);
++	if (crypt_password == NULL)
+ 	{
+-		pcap_snprintf(errbuf, PCAP_ERRBUF_SIZE, "Authentication failed: user name or password incorrect");
++		pcap_snprintf(errbuf, PCAP_ERRBUF_SIZE, "Authentication failed");
+ 		return -1;
++	}
++	if (strcmp(user_password, crypt_password) != 0)
++ 	{
++ 		pcap_snprintf(errbuf, PCAP_ERRBUF_SIZE, "Authentication failed: user name or password incorrect");
++ 		return -1;
+ 	}
+
+==========================================================================================
+#37 train_p02067  Bento4  CVE-2017-14641  ['CWE-476']
+https://github.com/axiomatic-systems/Bento4/commit/41cad602709436628f07b4c4f64e9ff7a611f687
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,3 +1,4 @@
+ AP4_DataAtom::AP4_DataAtom(AP4_UI32 size, AP4_ByteStream& stream) :
+-    AP4_Atom(AP4_ATOM_TYPE_DATA, size)
++    AP4_Atom(AP4_ATOM_TYPE_DATA, size),
++    m_Source(NULL)
+ {
+
+==========================================================================================
+#38 train_p02068  Bento4  CVE-2017-14641  ['CWE-476']
+https://github.com/axiomatic-systems/Bento4/commit/41cad602709436628f07b4c4f64e9ff7a611f687
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -2,3 +2,4 @@
+     AP4_Atom(AP4_ATOM_TYPE_DATA, AP4_ATOM_HEADER_SIZE),
+-    m_DataType(DATA_TYPE_BINARY)
++    m_DataType(DATA_TYPE_BINARY),
++    m_Source(NULL)
+ {
+
+==========================================================================================
+#39 train_p02137  nanopb  CVE-2020-5235  ['CWE-125']
+https://github.com/nanopb/nanopb/commit/45582f1f97f49e2abfdba1463d1e1027682d9856
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -109,7 +109,7 @@
+ 
+-                (*size)++;
+-                if (!allocate_field(stream, field->pField, field->data_size, *size))
++                if (!allocate_field(stream, field->pField, field->data_size, (size_t)(*size + 1)))
+                     return false;
+             
+-                field->pData = *(char**)field->pField + field->data_size * (*size - 1);
++                field->pData = *(char**)field->pField + field->data_size * (*size);
++                (*size)++;
+                 initialize_pointer_field(field->pData, field);
+
+==========================================================================================
+#40 train_p02166  winscp  CVE-2018-20684  ['CWE-20']
+https://github.com/winscp/winscp/commit/49d876f2c5fc00bcedaa986a7cf6dedd6bf16f54
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -134,2 +134,6 @@
+           }
++          if ((Level == 0) && (OnlyFileName != UnixExtractFileName(FileName)))
++          {
++            SCPError(LoadStr(UNREQUESTED_FILE), False);
++          }
+ 
+
+==========================================================================================
+#41 train_p02219  mruby  CVE-2022-0630  ['CWE-94']
+https://github.com/mruby/mruby/commit/ff3a5ebed6ffbe3e70481531cfb969b497aa73ad
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1570,3 +1570,3 @@
+       hash = regs[a];
+-      mrb_assert(mrb_hash_p(hash));
++      mrb_ensure_hash_type(mrb, hash);
+       for (i=a+1; i<lim; i+=2) {
+
+==========================================================================================
+#42 train_p02367  ekiga  CVE-2011-1830  ['CWE-94']
+https://gitlab.gnome.org/GNOME/ekiga/commit/02654fc949722a78d41fcffac8687d73d8574647
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -2,3 +2,3 @@
+ {
+-#ifdef DEBUG
++#if DEBUG
+   // should make it easier to test ekiga without installing
+
+==========================================================================================
+#43 train_p02533  ghostpdl  CVE-2020-16292  ['CWE-787']
+https://git.ghostscript.com/?p=ghostpdl.git;a=commit;h=863ada11f9a942a622a581312e2be022d9e2a6f7
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -45,3 +45,3 @@
+ 
+-      for( q++ ; *q == *p && q < in_end ; q++ ) {
++      for( q++ ; q < in_end && *q == *p ; q++ ) {
+         if( (q-p) >= 128 ) {
+
+==========================================================================================
+#44 train_p02534  mod_wsgi  CVE-2014-0242  ['CWE-200']
+https://github.com/GrahamDumpleton/mod_wsgi/commit/b0a149c1f5e569932325972e2e20176a42e43517
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -172,3 +172,3 @@
+                 else
+-                    ap_set_content_type(r, value);
++                    ap_set_content_type(r, apr_pstrdup(r->pool, value));
+ #endif
+
+==========================================================================================
+#45 train_p02539  sssd  CVE-2018-10852  ['CWE-200']
+https://github.com/SSSD/sssd/commit/ed90a20a0f0e936eb00d268080716c0384ffb01d
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -14,3 +14,4 @@
+                            sudo_cmds,
+-                           SSS_SUDO_SOCKET_NAME, -1, NULL, -1,
++                           NULL, -1,                   /* No public socket */
++                           SSS_SUDO_SOCKET_NAME, -1,   /* Private socket only */
+                            CONFDB_SUDO_CONF_ENTRY,
+
+==========================================================================================
+#46 train_p02694  squid  CVE-2020-25097  ['CWE-20']
+https://github.com/squid-cache/squid/commit/dfd818595b54942cb1adc45f6aed95c9b706e3a8
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -93,4 +93,5 @@
+ 
+-            // bug 3074: received 'path' starting with '?', '#', or '\0' implies '/'
+-            if (*src == '?' || *src == '#' || *src == '\0') {
++            // We are looking at path-abempty.
++            if (*src != '/') {
++                // path-empty, including the end of the `src` c-string cases
+                 urlpath[0] = '/';
+@@ -108,7 +109,2 @@
+                 return false;
+-            /* If the URL path is empty we set it to be "/" */
+-            if (dst == urlpath) {
+-                *dst = '/';
+-                ++dst;
+-            }
+             *dst = '\0';
+
+==========================================================================================
+#47 train_p02717  clamav-devel  CVE-2013-2020  ['CWE-189']
+https://github.com/vrtadmin/clamav-devel/commit/3cbd8b5668bd0f262a8c00b1fd57eb03c117b00a
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -321,2 +321,3 @@
+ 
++#ifdef LOGPARSEICONDETAILS
+ 	cli_dbgmsg("parseicon: edge confidence: %u%%\n", edge);
+@@ -331,2 +332,3 @@
+ 	    cli_dbgmsg("parseicon: spread confidence: red %u%%, green %u%%, blue %u%% - colors %u%%\n", reds, greens, blues, ccount);
++#endif
+ 
+
+==========================================================================================
+#48 train_p02731  samba  CVE-2016-2119  ['CWE-94']
+https://git.samba.org/?p=samba.git;a=commitdiff;h=94295b7aa22d2544af5323bca70d3dcb97fd7c64
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -41,2 +41,5 @@
+ 			 * So just pretend we are completely done.
++			 *
++			 * Note that smbXcli_session_is_guest()
++			 * always returns false if we require signing.
+ 			 */
+
+==========================================================================================
+#49 train_p02742  php-src  CVE-2014-9652  ['CWE-119']
+https://github.com/php/php-src/commit/ede59c8feb4b80e1b94e4abdaa0711051e2912ab
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -35,3 +35,4 @@
+ 		size_t len = file_pstring_get_length(m, ptr1);
+-		if (len >= sizeof(p->s)) {
++		sz = sizeof(p->s) - sz; /* maximum length of string */
++		if (len >= sz) {
+ 			/*
+@@ -41,4 +42,6 @@
+ 			 * string by p->s, so we need to deduct sz.
++			 * Because we can use one of the bytes of the length
++			 * after we shifted as NUL termination.
+ 			 */ 
+-			len = sizeof(p->s) - sz;
++			len = sz;
+ 		}
+
+==========================================================================================
+#50 train_p02853  polarssl  CVE-2013-0169  ['CWE-310']
+https://github.com/polarssl/polarssl/commit/d66f070d492ef75405baad9f0d018b1bd06862c8
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -209,5 +209,6 @@
+         {
++#if defined(POLARSSL_SSL_DEBUG_ALL)
+             SSL_DEBUG_MSG( 1, ( "msglen (%d) < maclen (%d) + padlen (%d)",
+                         ssl->in_msglen, ssl->transform_in->maclen, padlen ) );
+-
++#endif
+             padlen = 0;
+@@ -221,2 +222,3 @@
+             {
++#if defined(POLARSSL_SSL_DEBUG_ALL)
+                 SSL_DEBUG_MSG( 1, ( "bad padding length: is %d, "
+@@ -224,2 +226,3 @@
+                                padlen, ssl->transform_in->ivlen ) );
++#endif
+                 correct = 0;
+@@ -249,4 +252,6 @@
+             }
++#if defined(POLARSSL_SSL_DEBUG_ALL)
+             if( padlen > 0 && correct == 0)
+                 SSL_DEBUG_MSG( 1, ( "bad padding byte detected" ) );
++#endif
+         }
+
+==========================================================================================
+#51 train_p02937  htcondor  CVE-2017-16816  ['CWE-20']
+https://github.com/htcondor/htcondor/commit/2f3c393feb819cf6c6d06fb0a2e9c4e171f3c26d
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -85,5 +85,11 @@
+ 
++	if (voms_cert == NULL) {
++		// No VOMS certs?? Treat like VOMS_Retrieve() returned VERR_NOEXT.
++		ret = 1;
++		goto end;
++	}
++
+ 	// fill in the unquoted versions of things
+ 	if(voname) {
+-		*voname = strdup(voms_cert->voname);
++		*voname = strdup(voms_cert->voname ? voms_cert->voname : "");
+ 	}
+@@ -91,3 +97,3 @@
+ 	if(firstfqan) {
+-		*firstfqan = strdup(voms_cert->fqan[0]);
++		*firstfqan = strdup(voms_cert->fqan[0] ? voms_cert->fqan[0] : "");
+ 	}
+
+==========================================================================================
+#52 train_p03055  curl  CVE-2021-22876  ['CWE-200']
+https://github.com/curl/curl/commit/7214288898f5625a6cc196e22a74232eada7861c
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -33,2 +33,5 @@
+       if(data->set.http_auto_referer) {
++        CURLU *u;
++        char *referer;
++
+         /* We are asked to automatically set the previous URL as the referer
+@@ -42,5 +45,23 @@
+ 
+-        data->state.referer = strdup(data->state.url);
+-        if(!data->state.referer)
++        /* Make a copy of the URL without crenditals and fragment */
++        u = curl_url();
++        if(!u)
+           return CURLE_OUT_OF_MEMORY;
++
++        uc = curl_url_set(u, CURLUPART_URL, data->state.url, 0);
++        if(!uc)
++          uc = curl_url_set(u, CURLUPART_FRAGMENT, NULL, 0);
++        if(!uc)
++          uc = curl_url_set(u, CURLUPART_USER, NULL, 0);
++        if(!uc)
++          uc = curl_url_set(u, CURLUPART_PASSWORD, NULL, 0);
++        if(!uc)
++          uc = curl_url_get(u, CURLUPART_URL, &referer, 0);
++
++        curl_url_cleanup(u);
++
++        if(uc || referer == NULL)
++          return CURLE_OUT_OF_MEMORY;
++
++        data->state.referer = referer;
+         data->state.referer_alloc = TRUE; /* yes, free this later */
+
+==========================================================================================
+#53 train_p03078  wkhtmltopdf  CVE-2020-21365  ['CWE-22']
+https://github.com/wkhtmltopdf/wkhtmltopdf/commit/2a5f25077895fb075812c0f599326f079a59d6cf
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -5,3 +5,3 @@
+ 	repeatCustomHeaders(false),
+-	blockLocalFileAccess(false),
++	blockLocalFileAccess(true),
+ 	stopSlowScripts(true),
+
+==========================================================================================
+#54 train_p03082  libffi  CVE-2020-9391  ['CWE-787']
+https://github.com/libffi/libffi/commit/44a6c28545186d78642487927952844156fc7ab5
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -35,2 +35,6 @@
+   ffi_clear_cache(tramp, tramp + FFI_TRAMPOLINE_SIZE);
++
++  /* Also flush the cache for code mapping.  */
++  unsigned char *tramp_code = ffi_data_to_code_pointer (tramp);
++  ffi_clear_cache (tramp_code, tramp_code + FFI_TRAMPOLINE_SIZE);
+ #endif
+
+==========================================================================================
+#55 train_p03121  linux  CVE-2019-15292  ['CWE-416']
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=6377f787aeb945cae7abbb6474798de129e1f3ac
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,2 @@
+-void __exit atalk_proc_exit(void)
++void atalk_proc_exit(void)
+ {
+
+==========================================================================================
+#56 train_p03173  libmatroska  CVE-2015-8792  ['CWE-399']
+https://github.com/Matroska-Org/libmatroska/commit/0a2d3e3644a7453b6513db2f9bc270f77943573f
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -83,2 +83,4 @@
+             FrameSize = ReadCodedSizeValue(BufferStart + Mem.GetPosition(), SizeRead, SizeUnknown);
++            if (!FrameSize || (static_cast<uint32>(FrameSize + SizeRead) > LastBufferSize))
++              throw SafeReadIOCallback::EndOfStreamX(SizeRead);
+             SizeList[0] = FrameSize;
+@@ -91,2 +93,4 @@
+               FrameSize += ReadCodedSizeSignedValue(BufferStart + Mem.GetPosition(), SizeRead, SizeUnknown);
++              if (!FrameSize || (static_cast<uint32>(FrameSize + SizeRead) > LastBufferSize))
++                throw SafeReadIOCallback::EndOfStreamX(SizeRead);
+               SizeList[Index] = FrameSize;
+
+==========================================================================================
+#57 train_p03276  libsass  CVE-2018-11698  ['CWE-125']
+https://github.com/sass/libsass/commit/8f40dc03e5ab5a8b2ebeb72b31f8d1adbb2fd6ae
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -39,19 +39,19 @@
+       // now create the code trace (ToDo: maybe have util functions?)
+-      if (e.pstate.line != std::string::npos && e.pstate.column != std::string::npos) {
++      if (e.pstate.line != std::string::npos &&
++          e.pstate.column != std::string::npos &&
++          e.pstate.src != nullptr) {
+         size_t lines = e.pstate.line;
+-        const char* line_beg = e.pstate.src;
+         // scan through src until target line
+         // move line_beg pointer to line start
+-        while (line_beg && *line_beg && lines != 0) {
++        const char* line_beg;
++        for (line_beg = e.pstate.src; *line_beg != '\0'; ++line_beg) {
++          if (lines == 0) break;
+           if (*line_beg == '\n') --lines;
+-          utf8::unchecked::next(line_beg);
+         }
+-        const char* line_end = line_beg;
+         // move line_end before next newline character
+-        while (line_end && *line_end && *line_end != '\n') {
+-          if (*line_end == '\n') break;
+-          if (*line_end == '\r') break;
+-          utf8::unchecked::next(line_end);
++        const char* line_end;
++        for (line_end = line_beg; *line_end != '\0'; ++line_end) {
++          if (*line_end == '\n' || *line_end == '\r') break;
+         }
+-        if (line_end && *line_end != 0) ++ line_end;
++        if (*line_end != '\0') ++line_end;
+         size_t line_len = line_end - line_beg;
+
+==========================================================================================
+#58 train_p03278  dbus  CVE-2020-12049  ['CWE-404']
+https://gitlab.freedesktop.org/dbus/dbus/-/commit/872b085f12f56da25a2dbd9bd0b2dff31d5aea63
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -80,14 +80,2 @@
+ 
+-      if (m.msg_flags & MSG_CTRUNC)
+-        {
+-          /* Hmm, apparently the control data was truncated. The bad
+-             thing is that we might have completely lost a couple of fds
+-             without chance to recover them. Hence let's treat this as a
+-             serious error. */
+-
+-          errno = ENOSPC;
+-          _dbus_string_set_length (buffer, start);
+-          return -1;
+-        }
+-
+       for (cm = CMSG_FIRSTHDR(&m); cm; cm = CMSG_NXTHDR(&m, cm))
+@@ -146,2 +134,22 @@
+ 
++      if (m.msg_flags & MSG_CTRUNC)
++        {
++          unsigned int i;
++
++          /* Hmm, apparently the control data was truncated. The bad
++             thing is that we might have completely lost a couple of fds
++             without chance to recover them. Hence let's treat this as a
++             serious error. */
++
++          /* We still need to close whatever fds we *did* receive,
++           * otherwise they'll never get closed. (CVE-2020-12049) */
++          for (i = 0; i < *n_fds; i++)
++            close (fds[i]);
++
++          *n_fds = 0;
++          errno = ENOSPC;
++          _dbus_string_set_length (buffer, start);
++          return -1;
++        }
++
+       /* put length back (doesn't actually realloc) */
+
+==========================================================================================
+#59 train_p03328  LibRaw  CVE-2013-2126  ['CWE-399']
+https://github.com/LibRaw/LibRaw/commit/c14ae36d28e80139b2f31b5d9d7623db3b597a3a
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -71,4 +71,4 @@
+                 // allocate image as temporary buffer, size 
+-                imgdata.rawdata.raw_alloc = calloc(S.iwidth*S.iheight,sizeof(*imgdata.image));
+-                imgdata.image = (ushort (*)[4]) imgdata.rawdata.raw_alloc;
++                imgdata.rawdata.raw_alloc = 0;
++                imgdata.image = (ushort (*)[4]) calloc(S.iwidth*S.iheight,sizeof(*imgdata.image));
+             }
+@@ -82,4 +82,4 @@
+             {
+-                imgdata.image = 0; 
+-                imgdata.rawdata.color_image = (ushort (*)[4]) imgdata.rawdata.raw_alloc;
++              imgdata.rawdata.raw_alloc = imgdata.rawdata.color_image = imgdata.image;
++              imgdata.image = 0; 
+             }
+
+==========================================================================================
+#60 train_p03329  vim  CVE-2016-1248  ['CWE-20']
+https://github.com/vim/vim/commit/d0b5138ba4bccff8a744c99836041ef6322ed39a
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -408,4 +408,7 @@
+     {
+-	/* load or unload key mapping tables */
+-	errmsg = keymap_init();
++	if (!valid_filetype(*varp))
++	    errmsg = e_invarg;
++	else
++	    /* load or unload key mapping tables */
++	    errmsg = keymap_init();
+ 
+@@ -1395,2 +1398,18 @@
+ 
++#ifdef FEAT_AUTOCMD
++    else if (gvarp == &p_ft)
++    {
++	if (!valid_filetype(*varp))
++	    errmsg = e_invarg;
++    }
++#endif
++
++#ifdef FEAT_SYN_HL
++    else if (gvarp == &p_syn)
++    {
++	if (!valid_filetype(*varp))
++	    errmsg = e_invarg;
++    }
++#endif
++
+     /* Options that are a list of flags. */
+
+==========================================================================================
+#61 train_p03335  jasper  CVE-2018-9055  ['CWE-617']
+https://github.com/jasper-software/jasper/commit/e6c8d5a838b49f94616be14753aa5c89d64605b5
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,2 @@
+-int jpc_firstone(int x)
++int jpc_int_firstone(int x)
+ {
+
+==========================================================================================
+#62 train_p03366  LibRaw  CVE-2013-2126  ['CWE-369']
+https://github.com/LibRaw/LibRaw/commit/19ffddb0fe1a4ffdb459b797ffcf7f490d28b5a6
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -136,4 +136,4 @@
+                 // allocate image as temporary buffer, size 
+-                imgdata.rawdata.raw_alloc = calloc(S.iwidth*S.iheight,sizeof(*imgdata.image));
+-                imgdata.image = (ushort (*)[4]) imgdata.rawdata.raw_alloc;
++                imgdata.rawdata.raw_alloc = 0;
++                imgdata.image = (ushort (*)[4]) calloc(S.iwidth*S.iheight,sizeof(*imgdata.image));
+               }
+@@ -147,2 +147,8 @@
+ 				C.maximum = m_save;
++			if (decoder_info.decoder_flags & LIBRAW_DECODER_LEGACY)
++			{
++				// successfully decoded legacy image, attach image to raw_alloc
++				imgdata.rawdata.raw_alloc = imgdata.image;
++				imgdata.image = 0; 
++			}
+           }
+
+==========================================================================================
+#63 train_p03403  libvncserver  CVE-2019-20839  ['CWE-787']
+https://github.com/LibVNC/libvncserver/commit/3fd03977c9b35800d73a865f167338cb4d05b0c1
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -9,2 +9,6 @@
+   addr.sun_family = AF_UNIX;
++  if(strlen(sockFile) + 1 > sizeof(addr.sun_path)) {
++      rfbClientErr("ConnectToUnixSock: socket file name too long\n");
++      return -1;
++  }
+   strcpy(addr.sun_path, sockFile);
+
+==========================================================================================
+#64 train_p03572  linux-2.6  CVE-2008-3535  ['CWE-193']
+http://git.kernel.org/?p=linux/kernel/git/torvalds/linux-2.6.git;a=commitdiff;h=94ad374a0751f40d25e22e036c37f7263569d24c
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -15,3 +15,3 @@
+ 		 */
+-		while (bytes || unlikely(!iov->iov_len && i->count)) {
++		while (bytes || unlikely(i->count && !iov->iov_len)) {
+ 			int copy;
+
+==========================================================================================
+#65 train_p03587  linux-2.6  CVE-2009-0675  ['CWE-264']
+http://git.kernel.org/?p=linux/kernel/git/torvalds/linux-2.6.git;a=commit;h=c25b9abbc2c2c0da88e180c3933d6e773245815a
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -18,5 +18,5 @@
+ 		if (!capable(CAP_NET_ADMIN)) {
++			status = -EPERM;
++		} else {
+ 			memset(&lp->MacStat, 0, sizeof(lp->MacStat));
+-		} else {
+-			status = -EPERM;
+ 		}
+
+==========================================================================================
+#66 train_p03593  linux-2.6  CVE-2009-1242  ['CWE-20']
+http://git.kernel.org/?p=linux/kernel/git/torvalds/linux-2.6.git;a=commitdiff_plain;h=16175a796d061833aacfbd9672235f2d2725df65
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -8,3 +8,2 @@
+ 	switch (msr_index) {
+-#ifdef CONFIG_X86_64
+ 	case MSR_EFER:
+@@ -13,2 +12,3 @@
+ 		break;
++#ifdef CONFIG_X86_64
+ 	case MSR_FS_BASE:
+
+==========================================================================================
+#67 train_p03770  monit  CVE-2019-11455  ['CWE-125']
+https://bitbucket.org/tildeslash/monit/commits/f12d0cdb42d4e74dffe1525d4062c815c48ac57a
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,2 @@
+-static char x2c(char *hex) {
++static char _x2c(char *hex) {
+         register char digit;
+
+==========================================================================================
+#68 train_p03783  Platinum  CVE-2020-19858  ['CWE-22']
+https://github.com/plutinosoft/Platinum/commit/9a4ceaccb1585ec35c45fd8e2585538fff6a865e
+same under seq: 0   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -10,3 +10,3 @@
+     // prevent hackers from accessing files outside of our root
+-    if ((file_path.Find("/..") >= 0) || (file_path.Find("\\..") >= 0) ||
++    if ((file_path.Find("../") >= 0) || (file_path.Find("..\\") >= 0) ||
+         NPT_FAILED(NPT_File::GetInfo(file_path, &file_info))) {
+
+==========================================================================================
+#69 valid_p00069  nanopb  CVE-2020-5235  ['CWE-125']
+https://github.com/nanopb/nanopb/commit/aa9d0d1ca78d6adec3adfeecf3a706c7f9df81f2
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -108,7 +108,7 @@
+                 
+-                (*size)++;
+-                if (!allocate_field(stream, iter->pData, iter->pos->data_size, *size))
++                if (!allocate_field(stream, iter->pData, iter->pos->data_size, (size_t)(*size + 1)))
+                     return false;
+             
+-                pItem = *(char**)iter->pData + iter->pos->data_size * (*size - 1);
++                pItem = *(char**)iter->pData + iter->pos->data_size * (*size);
++                (*size)++;
+                 initialize_pointer_field(pItem, iter);
+
+==========================================================================================
+#70 valid_p00075  nanopb  CVE-2020-5235  ['CWE-125']
+https://github.com/nanopb/nanopb/commit/7b396821ddd06df8e39143f16e1dc0a4645b89a3
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -88,7 +88,7 @@
+                 
+-                (*size)++;
+-                if (!allocate_field(stream, iter->pData, iter->pos->data_size, *size))
++                if (!allocate_field(stream, iter->pData, iter->pos->data_size, (size_t)(*size + 1)))
+                     return false;
+             
+-                pItem = *(uint8_t**)iter->pData + iter->pos->data_size * (*size - 1);
++                pItem = *(uint8_t**)iter->pData + iter->pos->data_size * (*size);
++                (*size)++;
+                 initialize_pointer_field(pItem, iter);
+
+==========================================================================================
+#71 valid_p00081  openfortivpn  CVE-2020-7043  ['CWE-295']
+https://github.com/adrienverge/openfortivpn/commit/6328a070ddaab16faaf008cb9a8a62439c30f2a8
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -30,11 +30,6 @@
+ #else
+-	char common_name[FIELD_SIZE + 1];
+-	// Use explicit Common Name check if native validation not available.
+-	// Note: this will ignore Subject Alternative Name fields.
+-	if (subj
+-	    && X509_NAME_get_text_by_NID(subj, NID_commonName, common_name,
+-	                                 FIELD_SIZE) > 0
+-	    && strncasecmp(common_name, tunnel->config->gateway_host,
+-	                   FIELD_SIZE) == 0)
+-		cert_valid = 1;
++	// Use validate_hostname form iSECPartners if native validation not available
++	// in order to avoid TLS Certificate CommonName NULL Byte Vulnerability
++	if (validate_hostname(tunnel->config->gateway_host, cert) == MatchFound)
++ 		cert_valid = 1;
+ #endif
+
+==========================================================================================
+#72 valid_p00184  linux  CVE-2020-29660  ['CWE-416']
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=c8bcd9c5be24fb9e6132e97da5a35e55a83e36b9
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -8,2 +8,3 @@
+ 	int		i;
++	unsigned long flags;
+ 
+@@ -11,3 +12,6 @@
+ 		return;
+-	session = tty->session;
++
++	spin_lock_irqsave(&tty->ctrl_lock, flags);
++	session = get_pid(tty->session);
++	spin_unlock_irqrestore(&tty->ctrl_lock, flags);
+ 
+@@ -43,2 +47,3 @@
+ 	read_unlock(&tasklist_lock);
++	put_pid(session);
+ #endif
+
+==========================================================================================
+#73 valid_p00264  libxml2  CVE-2017-15412  ['CWE-416']
+https://git.gnome.org/browse/libxml2/commit/?id=0f3b843b3534784ef57a4f9b874238aa1fda5a73
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -96,7 +96,7 @@
+ 
++	    valuePush(ctxt, contextObj);
+             frame = xmlXPathSetFrame(ctxt);
+-	    valuePush(ctxt, contextObj);
+ 	    res = xmlXPathCompOpEvalToBoolean(ctxt, exprOp, 1);
++            xmlXPathPopFrame(ctxt, frame);
+             tmp = valuePop(ctxt);
+-            xmlXPathPopFrame(ctxt, frame);
+ 
+
+==========================================================================================
+#74 valid_p00283  LuaJIT  CVE-2020-24372  ['CWE-125']
+https://github.com/LuaJIT/LuaJIT/commit/e296f56b825c688c3530a981dc6b495d972f3d01
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,2 @@
+-LJ_NOINLINE void lj_err_run(lua_State *L)
++LJ_NOINLINE void LJ_FASTCALL lj_err_run(lua_State *L)
+ {
+
+==========================================================================================
+#75 valid_p00303  Pillow  CVE-2021-34552  ['CWE-120']
+https://github.com/python-pillow/Pillow/commit/518ee3722a99d7f7d890db82a20bd81c1c0327fb
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -54,3 +54,3 @@
+         static char buf[100];
+-        sprintf(buf, "conversion from %.10s to %.10s not supported", imIn->mode, mode);
++        snprintf(buf, 100, "conversion from %.10s to %.10s not supported", imIn->mode, mode);
+         return (Imaging)ImagingError_ValueError(buf);
+
+==========================================================================================
+#76 valid_p00465  opaque  CVE-2018-20742  ['CWE-787']
+https://github.com/ucbrise/opaque/commit/5ddda15d89f5ac82f4416208c5319ace4aecdc36
+same under seq: 1   type-only: 1
+------------------------------------------------------------------------------------------
+--- vulnerable
++++ patched
+@@ -1,2 +1,2 @@
+-void ocall_malloc(size_t size, uint8_t **ret) {
++void unsafe_ocall_malloc(size_t size, uint8_t **ret) {
+   *ret = static_cast<uint8_t *>(malloc(size));
