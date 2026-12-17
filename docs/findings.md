@@ -144,3 +144,8 @@ F33. Three transformations are not semantics-preserving as implemented: tf02 ("r
      (5.1% become unparseable). tf03 ("rename function") uses str.replace, renaming other identifiers that
      contain the name (net_init_tap_one -> qo_one).
 F34. tf12 (remove newlines and tabs) changes 12.2% of views; joining lines breaks preprocessor directives.
+F35. The code-deleting line in tf_2 (code.split(")")[1]) is present in all three released versions of
+     transformations.py (CodeXGLUE, VulDeePecker, VulnPatchPairs); the CodeXGLUE and VulnPatchPairs versions differ
+     only in one tf_11 argument. tf_1 and tf_3 are identical across versions. The released code for their
+     "reorder parameters" transformation therefore removes most of the function body in their main experiments too
+     (to be quantified on CodeXGLUE test).
