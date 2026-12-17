@@ -123,3 +123,7 @@ F29. Devign, released settings, 5 seeds: accuracy 50.2 +/- 0.3, F1 66.1 +/- 0.9,
      (5.9%, seed 4) test predictions; P-C ranges 1.6-3.6% (seed 3) and 0.8-1.9% (seed 4) across the 10 orders.
      GGNNSum: 0 flips in all seeds. Devign therefore violates condition (c) of Proposition 1 (equivalent views,
      different outputs), and its results depend on an unreported hash seed.
+F30. Devign with lr 1e-3 and no weight decay also collapses on PrimeVul pairs: accuracy 49.9 +/- 0.2,
+     P-V 99.3 +/- 0.4, P-C 0.1 +/- 0.1. Node-order flips 0, 5, 12, 6, 8 of 732 (4 of 5 seeds). Across all ten
+     Devign runs, 6 change predictions under node order alone; GGNNSum changes none. Pair-level training gives
+     Devign too little signal; a non-collapsed Devign needs function-level training (RQ3).
