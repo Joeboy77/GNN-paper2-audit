@@ -90,3 +90,30 @@ F21. The dropped set is where vulnerabilities concentrate: functions over 510 li
      3.8% vs 2.6% among kept. Evaluation on ReVeal's inputs therefore covers shorter functions than the dataset.
 F22. ReVeal as released cannot process PrimeVul without code changes: 661 functions contain ThrowStatement or
      CFGExceptionNode, missing from type_map, and create_ggnn_data.py raises KeyError on them.
+
+## Training code (Devign re-implementation used by ReVeal)
+F23. trainer.py selects the model on the training set: the periodic "validation" calls get_next_train_batch
+     (line 159) and tracks accuracy, not F1. The final "Test Accuracy/Precision/Recall/F1" line is also computed
+     on training batches (lines 184-185). utils.initialize_batch uses np.arange(0, total - 1), dropping the last
+     example of every split. The ReVeal paper describes early stopping on validation F1 with patience 50; the code
+     uses training accuracy with patience 100. Our runs use the original model, DataEntry and batching with a
+     corrected loop (selection on validation F1, one test evaluation, no dropped examples).
+
+## RQ3 first results: PrimeVul pairs (train 6,876 / valid 820 / test 732 functions; 5 seeds)
+F24. ReVeal GGNN (GGNNSum): accuracy 49.8 +/- 0.7, F1 56.1 +/- 2.2, P-C 4.9 +/- 1.4, P-V 59.7 +/- 5.5,
+     P-B 30.1 +/- 5.3, P-R 5.4 +/- 0.3. P-C equals P-R: no pair-level discrimination. Node order changes no
+     prediction (max probability change 1e-5); all 12 identical-view test pairs receive identical predictions.
+     The input ceiling (P-C <= 97.1%) is far above the achieved 4.9%: for this model most of the failure is in
+     learning, not in the graph.
+F25. Devign with the released hyperparameters (lr 1e-4, weight decay 1e-3) collapses to a constant prediction:
+     seed 1 predicts every test function vulnerable (P-V 1.0, F1 0.667, loss ln 2). Node order moves its output
+     (max change 1.3e-3, about 100x GGNN's numerical noise) but no prediction flips. To be completed after
+     all seeds, plus a non-collapsed setting for the node-order test.
+
+## VulnPatchPairs (Risse and Bohme 2024; released files)
+F26. 11,743 pairs (23,486 functions) in the released train/valid/test files, against 13.1k reported in the paper.
+     256 pairs (2.2%) have identical vulnerable and patched text, so the pairwise ceiling is 97.8% before any graph.
+F27. Coverage under ReVeal's rules: 98.1% vulnerable / 98.0% patched usable (p=0.64); 11,500 pairs with both sides
+     usable. Higher than PrimeVul (89.7%): FFmpeg and QEMU are the projects Devign was built on.
+F28. Identical model view (full graph): type-only 3,689 (32.1%, up to 32.6%), token bag 536 (4.7%), token sequence
+     517 (4.5%); 280 of the 536 beyond the 256 textual duplicates. data edges + bag 9.5%. P-C ceiling 95.3%.
