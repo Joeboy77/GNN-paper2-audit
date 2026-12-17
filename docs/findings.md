@@ -149,3 +149,8 @@ F35. The code-deleting line in tf_2 (code.split(")")[1]) is present in all three
      only in one tf_11 argument. tf_1 and tf_3 are identical across versions. The released code for their
      "reorder parameters" transformation therefore removes most of the function body in their main experiments too
      (to be quantified on CodeXGLUE test).
+F36. On the CodeXGLUE defect-detection test set (2,732 functions, the split Risse and Bohme use), the released
+     tf_2 changes 1,793 functions; median transformed length is 18% of the original, and 1,587 functions (58.1% of
+     the test set) lose more than half of their text (scripts/check_tf2_codexglue.py). Their reported sensitivity
+     to "reordering parameters" is therefore measured largely on functions with most of their body removed.
+     Report factually; let the supervisor decide whether to notify the authors before submission.
