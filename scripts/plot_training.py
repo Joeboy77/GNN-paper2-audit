@@ -3,16 +3,17 @@ import re, json, os, collections
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 SEED_COL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
-MODEL_COL = {"ggnn": "#257de0", "devign": "#f47230"}
-NAME = {"ggnn": "ReVeal GGNN", "devign": "Devign"}
+MODEL_COL = collections.defaultdict(lambda: "#00b894", {"ggnn": "#257de0", "devign": "#f47230"})
+NAME = collections.defaultdict(lambda: "Devign (lr 1e-3, wd 0)", {"ggnn": "ReVeal GGNN", "devign": "Devign (released settings)"})
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
                      "ytick.color": INK2, "text.color": INK, "axes.spines.top": False, "axes.spines.right": False,
                      "figure.facecolor": "white", "axes.facecolor": "white"})
-LINE = re.compile(r"^(\w+) seed (\d+) epoch (\d+) loss ([\d.]+) valid F1 ([\d.]+) best")
+LINE = re.compile(r"^(\S+) seed (\d+) epoch (\d+) loss ([\d.]+) valid F1 ([\d.]+) best")
 os.makedirs("results/figs", exist_ok=True)
 results = {}
-for model in ["ggnn", "devign"]:
+import glob
+for model in sorted(x[len("results/train_"):-4] for x in glob.glob("results/train_*.log")):
     p = f"results/train_{model}.log"
     if not os.path.exists(p): continue
     curves = collections.defaultdict(list); res = []
@@ -32,7 +33,7 @@ for model in ["ggnn", "devign"]:
     ax[0].set(title="Training loss per example", xlabel="epoch", ylabel="BCE loss")
     ax[1].set(title="Validation F1 (dot = epoch kept)", xlabel="epoch", ylabel="F1", ylim=(0, 1))
     for a in ax: a.grid(axis="y", color=GRID); a.legend(frameon=False, fontsize=9)
-    fig.suptitle(f"{NAME[model]} on PrimeVul pairs (train {sum(1 for _ in [0])*6876} functions)", x=0.01, ha="left")
+    fig.suptitle(f"{NAME[model]} on PrimeVul pairs (6,876 training functions)", x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(f"results/figs/{model}_training.png", dpi=150); plt.close(fig)
     print("saved", f"results/figs/{model}_training.png")
 done = {m: r for m, r in results.items() if r}
@@ -54,5 +55,5 @@ if done:
     ax[0].legend(frameon=False); ax[0].grid(axis="y", color=GRID)
     ax[1].set_xticks(range(len(done))); ax[1].set_xticklabels([NAME[m] for m in done])
     ax[1].set(title="Prediction flips when only\nnode order changes (10 orders)", ylabel="% of test functions"); ax[1].grid(axis="y", color=GRID)
-    fig.tight_layout(); fig.savefig("results/figs/test_results.png", dpi=150); plt.close(fig)
+    fig.savefig("results/figs/test_results.png", dpi=150, bbox_inches="tight"); plt.close(fig)
     print("saved results/figs/test_results.png")

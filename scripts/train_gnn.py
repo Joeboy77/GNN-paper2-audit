@@ -15,6 +15,8 @@ ap.add_argument("--model", choices=["devign", "ggnn"], required=True)
 ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4, 5])
 ap.add_argument("--epochs", type=int, default=100); ap.add_argument("--patience", type=int, default=10)
 ap.add_argument("--data", default="data/ggnn/pairs")
+ap.add_argument("--lr", type=float, default=0.0001); ap.add_argument("--wd", type=float, default=0.001)
+ap.add_argument("--tag", default="")
 args = ap.parse_args()
 class ET:  # shared edge-type numbering, as DataSet.get_edge_type_number
     def __init__(self): self.m = {}
@@ -60,7 +62,7 @@ for seed in args.seeds:
     torch.manual_seed(seed); np.random.seed(seed)
     Model = DevignModel if args.model == "devign" else GGNNSum
     model = Model(input_dim=nfeat, output_dim=200, num_steps=6, max_edge_types=ntype).cuda()
-    opt = Adam(model.parameters(), lr=0.0001, weight_decay=0.001); lossf = BCELoss(reduction="sum")
+    opt = Adam(model.parameters(), lr=args.lr, weight_decay=args.wd); lossf = BCELoss(reduction="sum")
     yv = np.array([e["label"] for e in valid]); best, best_state, bad = -1, None, 0
     for ep in range(args.epochs):
         t = time.time(); model.train(); perm = np.random.permutation(len(train)); tl = 0
@@ -70,7 +72,7 @@ for seed in args.seeds:
         f1 = f1_score(yv, (predict(model, valid) >= 0.5).astype(int), zero_division=0)
         if f1 > best: best, best_state, bad = f1, copy.deepcopy(model.state_dict()), 0
         else: bad += 1
-        print(f"{args.model} seed {seed} epoch {ep} loss {tl/len(train):.4f} valid F1 {f1:.3f} best {best:.3f} ({time.time()-t:.0f}s)", flush=True)
+        print(f"{args.model}{args.tag} seed {seed} epoch {ep} loss {tl/len(train):.4f} valid F1 {f1:.3f} best {best:.3f} ({time.time()-t:.0f}s)", flush=True)
         if bad >= args.patience: break
     model.load_state_dict(best_state)
     probs = [predict(model, T) for T in tests]
@@ -82,12 +84,12 @@ for seed in args.seeds:
     sv = [(by_name[0][f"test_{p}_1.c"], by_name[0][f"test_{p}_0.c"]) for p in same_view if f"test_{p}_1.c" in by_name[0]]
     sv_diff = sum(int(a >= 0.5) != int(b >= 0.5) for a, b in sv)
     per_order = [metrics(T, P) for T, P in zip(tests, probs)]
-    r = dict(model=args.model, seed=seed, best_valid_f1=best, epochs=ep + 1, **m0,
+    r = dict(model=args.model + args.tag, lr=args.lr, wd=args.wd, seed=seed, best_valid_f1=best, epochs=ep + 1, **m0,
              f1_min_over_orders=min(x["f1"] for x in per_order), f1_max_over_orders=max(x["f1"] for x in per_order),
              pc_min_over_orders=min(x["P-C"] for x in per_order), pc_max_over_orders=max(x["P-C"] for x in per_order),
              functions_flipping_with_node_order=flips, n_test=len(names), max_prob_spread=spread,
              identical_view_pairs=len(sv), identical_view_pairs_with_different_prediction=sv_diff)
     results.append(r); print("RESULT", json.dumps(r), flush=True)
-json.dump(results, open(f"results/train_{args.model}.json", "w"), indent=1)
+json.dump(results, open(f"results/train_{args.model}{args.tag}.json", "w"), indent=1)
 keys = ["acc", "f1", "P-C", "P-V", "P-B", "P-R", "functions_flipping_with_node_order"]
 print("\nSUMMARY", args.model, {k: f"{np.mean([r[k] for r in results]):.3f} ± {np.std([r[k] for r in results]):.3f}" for k in keys})
