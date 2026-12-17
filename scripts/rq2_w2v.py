@@ -17,12 +17,15 @@ for split in ["train", "valid", "test"]:
         VA |= ws
         if split == "train": VT |= ws
 print("vocabulary: train only", len(VT), " all splits", len(VA), flush=True)
+PATHS = {}
+for _l in open(f"{base}/status.txt"):
+    _x = _l.split(); PATHS[_x[0]] = _x[2] if len(_x) > 2 else f"out/{_x[0]}/fn/{_x[0]}"
 TOK = {}
 def toks(code):
     if code not in TOK: TOK[code] = tuple(nltk.word_tokenize(code.strip()))
     return TOK[code]
 def load(name):
-    d = f"{base}/out/{name}/fn/{name}"
+    d = f"{base}/{PATHS[name]}"
     rd = lambda f: list(csv.DictReader(open(f"{d}/{f}", errors="ignore"), delimiter="\t"))
     return rd("nodes.csv"), rd("edges.csv")
 def attr(t, tk, feat):

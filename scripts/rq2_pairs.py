@@ -13,12 +13,15 @@ SETS = {"full": (EFULL, False), "control": ({"FLOWS_TO","CONTROLS"}, True),
         "data": ({"DEF","USE","REACHES"}, True), "cd": ({"DEF","USE","REACHES","FLOWS_TO","CONTROLS"}, True),
         "ast": ({"IS_AST_PARENT"}, True)}
 FEATS = ["type", "bag", "seq"]
+PATHS = {}
+for _l in open(f"{base}/status.txt"):
+    _x = _l.split(); PATHS[_x[0]] = _x[2] if len(_x) > 2 else f"out/{_x[0]}/fn/{_x[0]}"
 TOK = {}
 def toks(code):
     if code not in TOK: TOK[code] = tuple(nltk.word_tokenize(code.strip()))
     return TOK[code]
 def load(name):
-    d = f"{base}/out/{name}/fn/{name}"
+    d = f"{base}/{PATHS[name]}"
     rd = lambda f: list(csv.DictReader(open(f"{d}/{f}", errors="ignore"), delimiter="\t"))
     return rd("nodes.csv"), rd("edges.csv")
 def view(nodes, edges, etypes, keep_all, feat):
