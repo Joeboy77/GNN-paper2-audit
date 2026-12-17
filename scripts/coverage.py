@@ -59,7 +59,7 @@ print(f"{'category':20s} {'vuln(1)':>8s} {'patched(0)':>10s}")
 for c in cats: print(f"{c:20s} {tab[(c,1)]:8d} {tab[(c,0)]:10d}")
 for lab in (1, 0):
     n = sum(1 for r in rows if r["label"] == lab); u = tab[("usable", lab)]
-    print(f"usable label {lab}: {u}/{n} = {100*u/n:.1f}%")
+    if n: print(f"usable label {lab}: {u}/{n} = {100*u/n:.1f}%")
 pairs = collections.defaultdict(dict)
 for r in rows: pairs[(r["split"], r["pair"])][r["label"]] = r["category"]
 both = sum(1 for p in pairs.values() if p.get(0) == "usable" and p.get(1) == "usable")
