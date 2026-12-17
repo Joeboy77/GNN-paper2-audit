@@ -15,12 +15,15 @@ ExpressionStatement ForStatement InitializerList ElseStatement""".split())
 EFULL = {"IS_AST_PARENT","IS_CLASS_OF","FLOWS_TO","DEF","USE","REACHES","CONTROLS","DECLARES","DOM",
          "POST_DOM","IS_FUNCTION_OF_AST","IS_FUNCTION_OF_CFG"}
 base, outcsv = sys.argv[1], sys.argv[2]
-status = dict(l.split() for l in open(f"{base}/status.txt"))
+status, paths = {}, {}
+for l in open(f"{base}/status.txt"):
+    x = l.split(); status[x[0]] = x[1]; paths[x[0]] = x[2] if len(x) > 2 else f"out/{x[0]}/fn/{x[0]}"
 rows = []
 for name, code in sorted(status.items()):
     split, pair, lab = name[:-2].split("_")
-    nd = f"{base}/out/{name}/fn/{name}"
-    log = open(f"{base}/logs/{name}.log", errors="ignore").read()
+    nd = f"{base}/{paths[name]}"
+    lp = f"{base}/logs/{name}.log"
+    log = open(lp, errors="ignore").read() if os.path.exists(lp) else ""
     r = dict(name=name, split=split, pair=pair, label=int(lab), exit=int(code),
              parse_error=int("Error parsing function" in log), n_nodes=0, n_cfg=0, n_edges=0, unknown="")
     if code == "124": cat = "timeout"
@@ -64,3 +67,10 @@ print(f"pairs with both sides usable: {both}/{len(pairs)} = {100*both/len(pairs)
 unk = collections.Counter(t for r in rows for t in r["unknown"].split(";") if t)
 if unk: print("unknown node types:", unk.most_common(10))
 print("parse-error messages:", sum(r["parse_error"] for r in rows))
+
+import math
+u1, n1 = tab[("usable", 1)], sum(1 for r in rows if r["label"] == 1)
+u0, n0 = tab[("usable", 0)], sum(1 for r in rows if r["label"] == 0)
+a, b, c, d = u1, n1 - u1, u0, n0 - u0
+chi = (a*d - b*c)**2 * (a+b+c+d) / ((a+b)*(c+d)*(a+c)*(b+d)) if min(a+b, c+d, a+c, b+d) > 0 else 0
+print(f"usable rate vulnerable {100*u1/n1:.2f}% vs benign {100*u0/n0:.2f}%  chi2={chi:.1f}  p={math.erfc(math.sqrt(chi/2)):.2e}")
