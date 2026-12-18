@@ -46,7 +46,7 @@ def make_batch(pairs, edges):
     bg, F, S, D, T, off = BG(), [], [], [], [], 0
     for gid, (Sh, k) in enumerate(pairs):
         f, s, d, t = Sh.view(k, edges); n = len(f)
-        if edges == "none": s = d = np.arange(n); t = np.full(n, 12)
+        if edges == "none" or len(s) == 0: s = d = np.arange(n); t = np.full(n, 12)
         F.append(f); S.append(s + off); D.append(d + off); T.append(t)
         bg.graphid_to_nodeids[gid] = torch.arange(off, off + n, dtype=torch.long); off += n
     bg.graph.add_nodes(off, data={"features": torch.from_numpy(np.concatenate(F))})
