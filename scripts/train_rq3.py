@@ -11,8 +11,9 @@ ap.add_argument("--runs", nargs="+", required=True, help="model,edges,split")
 ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
 ap.add_argument("--neg_ratio", type=int, default=5); ap.add_argument("--epochs", type=int, default=20)
 ap.add_argument("--patience", type=int, default=5)
+ap.add_argument("--out", default="results/rq3_runs.jsonl"); ap.add_argument("--save", action="store_true")
 args = ap.parse_args()
-OUT = "results/rq3_runs.jsonl"
+OUT = args.out
 done = {(r["tag"], r["seed"]) for r in map(json.loads, open(OUT))} if os.path.exists(OUT) else set()
 t0 = time.time()
 TR, VA, TE = (Shards(f"data/rq3/full/{s}_*.npz") for s in ("train", "valid", "test"))
@@ -59,6 +60,13 @@ def predict(model, pairs, edges, bs=256):
     with torch.no_grad():
         for i in range(0, len(pairs), bs): out.extend(model(make_batch(pairs[i:i + bs], edges), cuda=True).cpu().numpy().tolist())
     return np.array(out)
+def embed(model, pairs, edges, bs=256):
+    model.eval(); out = []
+    with torch.no_grad():
+        for i in range(0, len(pairs), bs):
+            b = make_batch(pairs[i:i + bs], edges); g, f, et = b.get_network_inputs(cuda=True)
+            h, _ = b.de_batchify_graphs(model.ggnn(g, f, et)); out.append(h.sum(dim=1).cpu().numpy())
+    return np.concatenate(out)
 def vds(y, p, r=0.005):
     fpr, tpr, _ = roc_curve(y, p); ok = fpr <= r; return float(1 - tpr[ok].max()) if ok.any() else 1.0
 for run in args.runs:
@@ -100,4 +108,12 @@ for run in args.runs:
             r.update({"pairs": n, "P-C": sum(v[1] == 1 and v[0] == 0 for v in Q) / n, "P-V": sum(v[1] == 1 and v[0] == 1 for v in Q) / n,
                       "P-B": sum(v[1] == 0 and v[0] == 0 for v in Q) / n, "P-R": sum(v[1] == 0 and v[0] == 1 for v in Q) / n})
         np.savez(f"results/rq3_preds/{tag}_s{seed}.npz", idx=te, y=yt, p=pt)
+        if args.save:
+            os.makedirs("results/rq3_models", exist_ok=True); os.makedirs("results/rq3_emb", exist_ok=True)
+            torch.save(state, f"results/rq3_models/{tag}_s{seed}.pt")
+            ptp = [(PT, k) for k in range(len(PT))]; pm = [PT.meta(k) for k in range(len(PT))]
+            np.savez(f"results/rq3_emb/{tag}_s{seed}.npz", Xtr=embed(model, [items[j] for j in tr], edges), ytr=labels[tr],
+                     Xva=embed(model, vp, edges), yva=yv, Xte=embed(model, tp_, edges), yte=yt, te=te,
+                     Xp=embed(model, ptp, edges), pn=np.array([m[0] for m in pm]), pl=np.array([m[1] for m in pm]))
+            print("saved model and embeddings", tag, seed, flush=True)
         open(OUT, "a").write(json.dumps(r) + "\n"); print("RESULT", json.dumps(r), flush=True)
