@@ -1,6 +1,11 @@
 # ReVeal phase II (SMOTE + representation learning with triplet loss), ReVeal's own code and defaults,
 # on GGNN embeddings exported by train_rq3.py --save. Trained on the training sample only; threshold on valid; chrono test.
 import sys, os, json, random, argparse, numpy as np, torch
+from unittest.mock import MagicMock
+import importlib
+for _m in ("matplotlib", "matplotlib.pyplot", "matplotlib.cm", "matplotlib.colors", "seaborn", "plotly"):   # ReVeal imports plotting; we never plot
+    try: importlib.import_module(_m)
+    except ImportError: sys.modules[_m] = MagicMock()
 sys.path.insert(0, "/reveal/Vuld_SySe/representation_learning")
 from representation_learning_api import RepresentationLearningModel
 from sklearn.metrics import f1_score, precision_score, recall_score, average_precision_score, roc_auc_score, roc_curve
