@@ -154,3 +154,9 @@ F36. On the CodeXGLUE defect-detection test set (2,732 functions, the split Riss
      the test set) lose more than half of their text (scripts/check_tf2_codexglue.py). Their reported sensitivity
      to "reordering parameters" is therefore measured largely on functions with most of their body removed.
      Report factually; let the supervisor decide whether to notify the authors before submission.
+
+## RQ3: does structure help? (results/rq3_runs.jsonl, rq3_baselines.jsonl; 3 seeds each)
+37. **Test PR-AUC (%), chronological split:** GGNN full 9.0±0.3, none 10.1±0.4, AST 10.1±0.4, CDG 9.1±0.8, DDG 8.5±0.9, dominance 9.8±0.4, flows 9.1±0.9; Devign full 10.4±0.6, none 11.9±0.2; code metrics 11.9. ROC-AUC: GGNN full 76.7, none 79.9; Devign full 86.5, none 88.6; metrics 83.4.
+38. **Removing edges never hurts.** GGNN PR-AUC full vs none: chronological 9.0 vs 10.1, random 10.5 vs 12.7, cross-project 6.5 vs 8.9; Devign 10.4 vs 11.9. No single edge set beats no edges. Code metrics match or beat every GNN on every split (11.9 / 13.4 / 10.3).
+39. **The view keeps only four edge groups.** On the test split (22,628 functions) AST edges between statement nodes are absent in 100% of functions, so the AST-only model equals the no-edge model (identical metrics). Mean edges per function: full 161.4 = flows 34.7 + CDG 33.0 + DDG 32.9 + dominance 60.7 (sum 161.3); the remaining seven edge types contribute about 0.1. DDG is empty for 8.9% of functions and CDG for 0.3%; these get self-loops (train_rq3.py line 49).
+40. **Pair-level separation stays near zero.** P-C on PrimeVul paired test functions: GGNN full 3.1±1.5, none 0.4±0.4; Devign full 1.6±0.5, none 3.3±3.1; metrics 2.5. Consistent with the RQ2 ceilings.
