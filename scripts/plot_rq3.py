@@ -6,7 +6,7 @@ INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "text.color": INK,
                      "axes.labelcolor": INK, "axes.spines.top": False, "axes.spines.right": False})
 R = [json.loads(l) for l in open("results/rq3_runs.jsonl")] if os.path.exists("results/rq3_runs.jsonl") else []
-B = [json.loads(l) for l in open("results/rq3_baselines.jsonl")] if os.path.exists("results/rq3_baselines.jsonl") else []
+B = [json.loads(l) for f in ("results/rq3_baselines.jsonl", "results/rq3_lm.jsonl") if os.path.exists(f) for l in open(f)]
 G = collections.defaultdict(list)
 for r in R + B: G[r["tag"]].append(r)
 def ms(tag, k):
@@ -23,6 +23,8 @@ if R:
             if v[2]: a.text(i, v[0] + v[1] + 0.3, f"{v[0]:.1f}", ha="center", fontsize=8, color=INK2)
         mb = ms("metrics_chrono", k)
         if mb[2]: a.axhline(mb[0], color="#00b894", lw=2, ls="--", label=f"code metrics + GBT: {mb[0]:.1f}"); a.legend(frameon=False, fontsize=8)
+        ul = ms("unixcoder_chrono", k)
+        if ul[2]: a.axhline(ul[0], color="#6a4ce2", lw=2, ls="-.", label=f"UniXcoder: {ul[0]:.1f}"); a.legend(frameon=False, fontsize=8)
         a.set_xticks(range(len(ES))); a.set_xticklabels([LBL[e] for e in ES], fontsize=8); a.set_title(name, fontsize=10, loc="left"); a.grid(axis="y", color=GRID)
     fig.suptitle("RQ3: ReVeal GGNN, same statement nodes, different edges (PrimeVul chronological split; mean ± s.d. over seeds; orange = no structure)", x=0.01, ha="left")
     fig.savefig("results/figs/rq3_edge_ablation.png", dpi=150, bbox_inches="tight"); plt.close(fig); print("saved results/figs/rq3_edge_ablation.png")
@@ -33,6 +35,8 @@ if R:
     for i, s in enumerate(SP):
         mb = ms(f"metrics_{s}", "prauc")
         if mb[2]: ax.plot([i - 0.4, i + 0.4], [mb[0]] * 2, color="#00b894", lw=2, ls="--", label="code metrics + GBT" if i == 0 else None)
+        ul = ms(f"unixcoder_{s}", "prauc")
+        if ul[2]: ax.plot([i - 0.4, i + 0.4], [ul[0]] * 2, color="#6a4ce2", lw=2, ls="-.", label="UniXcoder" if i == 0 else None)
         v = ms(f"devign_full_{s}", "prauc")
         if v[2]: ax.plot(i - 0.19, v[0], "D", ms=8, color="#00b894", mec="white", mew=2, label="Devign, full" if i == 0 else None)
     ax.set_xticks(range(3)); ax.set_xticklabels(SPL); ax.set_ylabel("Test PR-AUC (%)"); ax.grid(axis="y", color=GRID); ax.legend(frameon=False)
