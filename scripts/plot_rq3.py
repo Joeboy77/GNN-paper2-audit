@@ -6,8 +6,9 @@ INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "xtick.color": INK2, "ytick.color": INK2, "text.color": INK,
                      "axes.labelcolor": INK, "axes.spines.top": False, "axes.spines.right": False})
 R = [json.loads(l) for l in open("results/rq3_runs.jsonl")] if os.path.exists("results/rq3_runs.jsonl") else []
+B = [json.loads(l) for l in open("results/rq3_baselines.jsonl")] if os.path.exists("results/rq3_baselines.jsonl") else []
 G = collections.defaultdict(list)
-for r in R: G[r["tag"]].append(r)
+for r in R + B: G[r["tag"]].append(r)
 def ms(tag, k):
     v = [r[k] for r in G.get(tag, [])]; return (100 * np.mean(v), 100 * np.std(v), len(v)) if v else (np.nan, 0, 0)
 ES = ["none", "full", "ast", "flows", "cdg", "ddg", "dom"]
@@ -20,6 +21,8 @@ if R:
         a.bar(range(len(ES)), [v[0] for v in vals], 0.7, yerr=[v[1] for v in vals], color=cols, capsize=3, error_kw={"ecolor": INK2, "lw": 1})
         for i, v in enumerate(vals):
             if v[2]: a.text(i, v[0] + v[1] + 0.3, f"{v[0]:.1f}", ha="center", fontsize=8, color=INK2)
+        mb = ms("metrics_chrono", k)
+        if mb[2]: a.axhline(mb[0], color="#00b894", lw=2, ls="--", label=f"code metrics + GBT: {mb[0]:.1f}"); a.legend(frameon=False, fontsize=8)
         a.set_xticks(range(len(ES))); a.set_xticklabels([LBL[e] for e in ES], fontsize=8); a.set_title(name, fontsize=10, loc="left"); a.grid(axis="y", color=GRID)
     fig.suptitle("RQ3: ReVeal GGNN, same statement nodes, different edges (PrimeVul chronological split; mean ± s.d. over seeds; orange = no structure)", x=0.01, ha="left")
     fig.savefig("results/figs/rq3_edge_ablation.png", dpi=150, bbox_inches="tight"); plt.close(fig); print("saved results/figs/rq3_edge_ablation.png")
@@ -28,6 +31,8 @@ if R:
         vals = [ms(f"ggnn_{e}_{s}", "prauc") for s in SP]; x = np.arange(3) + (j - 0.5) * 0.38
         ax.bar(x, [v[0] for v in vals], 0.36, yerr=[v[1] for v in vals], color=col, capsize=3, error_kw={"ecolor": INK2, "lw": 1}, label=f"GGNN, edges: {e}")
     for i, s in enumerate(SP):
+        mb = ms(f"metrics_{s}", "prauc")
+        if mb[2]: ax.plot([i - 0.4, i + 0.4], [mb[0]] * 2, color="#00b894", lw=2, ls="--", label="code metrics + GBT" if i == 0 else None)
         v = ms(f"devign_full_{s}", "prauc")
         if v[2]: ax.plot(i - 0.19, v[0], "D", ms=8, color="#00b894", mec="white", mew=2, label="Devign, full" if i == 0 else None)
     ax.set_xticks(range(3)); ax.set_xticklabels(SPL); ax.set_ylabel("Test PR-AUC (%)"); ax.grid(axis="y", color=GRID); ax.legend(frameon=False)
