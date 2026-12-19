@@ -48,7 +48,14 @@ for tag in args.tags:
         m = RepresentationLearningModel()          # ReVeal defaults: SMOTE balance, lambda1 0.5, lambda2 0.001, hidden 256
         m.fit(Xtr, ytr.astype(int))
         def proba(X):
-            a = np.array(m.predict_proba(X)); return a[:, 1] if a.ndim == 2 else a
+            # ReVeal's trained model applied to every input; ReVeal's own test iterator drops the last example
+            mdl = m.model; mdl.eval(); out = []
+            with torch.no_grad():
+                for i in range(0, len(X), 256):
+                    x = torch.FloatTensor(np.asarray(X[i:i + 256], dtype="float32"))
+                    if m.cuda: x = x.cuda()
+                    pr, _, _ = mdl(example_batch=x); out.append(pr.cpu().numpy())
+            a = np.concatenate(out); assert len(a) == len(X); return a[:, 1]
         pv = proba(Xva); ths = np.unique(np.quantile(pv, np.linspace(0, 1, 201)))
         th = float(max(ths, key=lambda h: f1_score(yva, (pv >= h).astype(int), zero_division=0)))
         pt = proba(Xte); yh = (pt >= th).astype(int)
