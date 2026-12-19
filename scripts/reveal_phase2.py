@@ -7,7 +7,23 @@ for _m in ("matplotlib", "matplotlib.pyplot", "matplotlib.cm", "matplotlib.color
     try: importlib.import_module(_m)
     except ImportError: sys.modules[_m] = MagicMock()
 sys.path.insert(0, "/reveal/Vuld_SySe/representation_learning")
+import representation_learning_api as rla
 from representation_learning_api import RepresentationLearningModel
+from tqdm import tqdm
+def _predict_proba(model, iterator_function, _batch_count, cuda_device):
+    # ReVeal's trainer.predict_proba, unchanged except that each batch is converted to numpy
+    # (the original calls np.array on a list of tensors, which fails for more than one row).
+    model.eval()
+    with torch.no_grad():
+        predictions = []
+        for _ in tqdm(range(_batch_count)):
+            features, targets = iterator_function()
+            if cuda_device != -1: features = features.cuda(device=cuda_device)
+            probs, _, _ = model(example_batch=features)
+            predictions.extend(probs.cpu().numpy())
+        model.train()
+    return np.array(predictions)
+rla.predict_proba = _predict_proba
 from sklearn.metrics import f1_score, precision_score, recall_score, average_precision_score, roc_auc_score, roc_curve
 ap = argparse.ArgumentParser()
 ap.add_argument("--tags", nargs="+", default=["ggnn_full_chrono", "ggnn_none_chrono"])
