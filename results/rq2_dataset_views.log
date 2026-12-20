@@ -1,0 +1,11 @@
+nohup: ignoring input
+functions: 207337
+WL groups: 192965 | candidate groups with >1 function: 7595
+
+== feature-level views over 207337 usable functions
+classes with >1 function: 7595, covering 21967 functions (10.6%); undecided comparisons: 0
+mixed-label classes: 227, covering 1809 functions; minority-label functions (unavoidable errors): 238
+dataset-level ceiling (accuracy): 207099/207337 = 0.9989
+vulnerable functions in mixed classes: 246 of 5357
+
+== view-level leakage: 1444 of 22628 test functions (6.4%) have a view that occurs in training; 1351 with the same label only, 93 with a conflicting label; vulnerable among them: 10

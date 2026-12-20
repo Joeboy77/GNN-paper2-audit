@@ -1,3 +1,8 @@
 data/
 results/pv_full_coverage.csv
 results/pv_check_coverage.csv
+data/
+results/rq3_emb/
+results/rq3_models/
+results/pv_full_coverage.csv
+*.pt

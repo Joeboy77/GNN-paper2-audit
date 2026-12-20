@@ -1,0 +1,1 @@
+{"tag": "unixcoder_chrono", "model": "UniXcoder", "split": "chrono", "seed": 1, "epochs": 1, "n_train": 64, "n_test": 64, "valid_prauc": 1.0, "threshold": 0.9906418919563293, "f1": 0.0, "precision": 0.0, "recall": 0.0, "prauc": -0.0, "rocauc": NaN, "vds": NaN, "pairs": 32, "P-C": 0.0, "P-V": 0.96875, "P-B": 0.03125, "P-R": 0.0}

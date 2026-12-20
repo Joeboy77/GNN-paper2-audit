@@ -1,0 +1,54 @@
+== (1) bookkeeping
+devign_full_chrono     seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+devign_none_chrono     seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+ggnn_ast_chrono        seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+ggnn_cdg_chrono        seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+ggnn_ddg_chrono        seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+ggnn_dom_chrono        seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+ggnn_flows_chrono      seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+ggnn_full_chrono       seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+ggnn_full_random       seeds [1, 2, 3]  n_test 22628  test_pos 600  pairs None
+ggnn_full_xproj        seeds [1, 2, 3]  n_test 28159  test_pos 544  pairs None
+ggnn_none_chrono       seeds [1, 2, 3]  n_test 22628  test_pos 460  pairs 366
+ggnn_none_random       seeds [1, 2, 3]  n_test 22628  test_pos 600  pairs None
+ggnn_none_xproj        seeds [1, 2, 3]  n_test 28159  test_pos 544  pairs None
+metrics_chrono         seeds [1, 2, 3]  n_test 22628  test_pos None  pairs 435
+metrics_random         seeds [1, 2, 3]  n_test 22628  test_pos None  pairs None
+metrics_xproj          seeds [1, 2, 3]  n_test 28159  test_pos None  pairs None
+reveal_full_chrono     seeds [1, 2, 3]  n_test 22628  test_pos None  pairs 366
+reveal_none_chrono     seeds [1, 2, 3]  n_test 22628  test_pos None  pairs 366
+unixcoder_chrono       seeds [1, 2, 3]  n_test 22628  test_pos None  pairs 435
+
+== (2) paired bootstrap, PR-AUC(no edges) - PR-AUC(with edges), same test functions, 2000 resamples
+  ggnn_none_chrono vs ggnn_full_chrono seed 1: diff +2.39  95% CI [+0.86, +3.95]  P(diff<=0) 0.001
+  ggnn_none_chrono vs ggnn_full_chrono seed 2: diff +1.16  95% CI [-0.28, +2.63]  P(diff<=0) 0.057
+  ggnn_none_chrono vs ggnn_full_chrono seed 3: diff +1.39  95% CI [+0.25, +2.58]  P(diff<=0) 0.006
+  ggnn_none_chrono vs ggnn_full_chrono mean over seeds: +1.65  95% CI [+0.83, +2.45]
+  ggnn_none_chrono vs ggnn_flows_chrono seed 1: diff +1.98  95% CI [+0.62, +3.39]  P(diff<=0) 0.002
+  ggnn_none_chrono vs ggnn_flows_chrono seed 2: diff -0.26  95% CI [-1.59, +1.01]  P(diff<=0) 0.655
+  ggnn_none_chrono vs ggnn_flows_chrono seed 3: diff +1.43  95% CI [-0.00, +2.97]  P(diff<=0) 0.025
+  ggnn_none_chrono vs ggnn_flows_chrono mean over seeds: +1.05  95% CI [+0.26, +1.84]
+  ggnn_none_chrono vs ggnn_cdg_chrono seed 1: diff +0.81  95% CI [-0.70, +2.33]  P(diff<=0) 0.131
+  ggnn_none_chrono vs ggnn_cdg_chrono seed 2: diff +0.00  95% CI [-1.29, +1.26]  P(diff<=0) 0.504
+  ggnn_none_chrono vs ggnn_cdg_chrono seed 3: diff +2.37  95% CI [+1.06, +3.78]  P(diff<=0) 0.000
+  ggnn_none_chrono vs ggnn_cdg_chrono mean over seeds: +1.06  95% CI [+0.28, +1.85]
+  ggnn_none_chrono vs ggnn_ddg_chrono seed 1: diff +1.49  95% CI [-0.12, +3.12]  P(diff<=0) 0.033
+  ggnn_none_chrono vs ggnn_ddg_chrono seed 2: diff +2.24  95% CI [+0.82, +3.79]  P(diff<=0) 0.001
+  ggnn_none_chrono vs ggnn_ddg_chrono seed 3: diff +1.28  95% CI [-0.29, +2.80]  P(diff<=0) 0.053
+  ggnn_none_chrono vs ggnn_ddg_chrono mean over seeds: +1.67  95% CI [+0.77, +2.58]
+  ggnn_none_chrono vs ggnn_dom_chrono seed 1: diff +0.78  95% CI [-0.62, +2.27]  P(diff<=0) 0.148
+  ggnn_none_chrono vs ggnn_dom_chrono seed 2: diff -0.40  95% CI [-1.87, +0.90]  P(diff<=0) 0.710
+  ggnn_none_chrono vs ggnn_dom_chrono seed 3: diff +0.77  95% CI [-0.49, +2.10]  P(diff<=0) 0.106
+  ggnn_none_chrono vs ggnn_dom_chrono mean over seeds: +0.38  95% CI [-0.39, +1.19]
+  ggnn_none_random vs ggnn_full_random seed 1: diff +2.37  95% CI [+1.03, +3.91]  P(diff<=0) 0.001
+  ggnn_none_random vs ggnn_full_random seed 2: diff +1.86  95% CI [+0.45, +3.33]  P(diff<=0) 0.003
+  ggnn_none_random vs ggnn_full_random seed 3: diff +2.80  95% CI [+1.29, +4.34]  P(diff<=0) 0.000
+  ggnn_none_random vs ggnn_full_random mean over seeds: +2.34  95% CI [+1.49, +3.21]
+  ggnn_none_xproj vs ggnn_full_xproj seed 1: diff +2.15  95% CI [+0.95, +3.52]  P(diff<=0) 0.000
+  ggnn_none_xproj vs ggnn_full_xproj seed 2: diff +3.36  95% CI [+1.86, +5.12]  P(diff<=0) 0.000
+  ggnn_none_xproj vs ggnn_full_xproj seed 3: diff +1.90  95% CI [+0.57, +3.35]  P(diff<=0) 0.002
+  ggnn_none_xproj vs ggnn_full_xproj mean over seeds: +2.47  95% CI [+1.64, +3.32]
+  devign_none_chrono vs devign_full_chrono seed 1: diff +1.27  95% CI [+0.30, +2.26]  P(diff<=0) 0.005
+  devign_none_chrono vs devign_full_chrono seed 2: diff +1.89  95% CI [+1.11, +2.68]  P(diff<=0) 0.000
+  devign_none_chrono vs devign_full_chrono seed 3: diff +1.15  95% CI [+0.39, +1.91]  P(diff<=0) 0.002
+  devign_none_chrono vs devign_full_chrono mean over seeds: +1.43  95% CI [+0.96, +1.93]

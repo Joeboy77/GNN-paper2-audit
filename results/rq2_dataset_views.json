@@ -1,0 +1,11 @@
+{
+ "N": 207337,
+ "classes": 7595,
+ "in_classes": 21967,
+ "mixed": 227,
+ "ceiling": 0.9988521103324539,
+ "test_seen": 1444,
+ "test_total": 22628,
+ "test_seen_same": 1351,
+ "test_seen_conflict": 93
+}
