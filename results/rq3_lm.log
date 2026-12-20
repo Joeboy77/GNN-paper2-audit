@@ -37,3 +37,56 @@ unixcoder_chrono seed 1 epoch 0 loss 0.2999 valid PR-AUC 0.4856 best 0.4856 (159
   epoch 1 batch 6000/6591 loss 0.2330 (14213s)
 unixcoder_chrono seed 1 epoch 1 loss 0.2337 valid PR-AUC 0.5231 best 0.5231 (15944s)
 RESULT {"tag": "unixcoder_chrono", "model": "UniXcoder", "split": "chrono", "seed": 1, "epochs": 2, "n_train": 26364, "n_test": 22628, "valid_prauc": 0.5231348091926604, "threshold": 0.24294520139694228, "f1": 0.14200877872450296, "precision": 0.08057427483152652, "recall": 0.5978260869565217, "prauc": 0.09789218690715953, "rocauc": 0.8356063577738377, "vds": 0.9521739130434783, "pairs": 435, "P-C": 0.004597701149425287, "P-V": 0.6344827586206897, "P-B": 0.3264367816091954, "P-R": 0.034482758620689655}
+/opt/conda/lib/python3.10/site-packages/sklearn/experimental/enable_hist_gradient_boosting.py:15: UserWarning: Since version 1.0, it is not needed to import enable_hist_gradient_boosting anymore. HistGradientBoostingClassifier and HistGradientBoostingRegressor are now stable and can be normally imported from sklearn.ensemble.
+  warnings.warn(
+/opt/conda/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+tokenized 26364/3018/22628/870 in 18s
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at microsoft/unixcoder-base and are newly initialized: ['classifier.out_proj.weight', 'classifier.dense.bias', 'classifier.out_proj.bias', 'classifier.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/opt/conda/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+  epoch 0 batch 0/6591 loss 0.8895 (3s)
+  epoch 0 batch 1000/6591 loss 0.4622 (2347s)
+  epoch 0 batch 2000/6591 loss 0.3912 (4670s)
+  epoch 0 batch 3000/6591 loss 0.3525 (6995s)
+  epoch 0 batch 4000/6591 loss 0.3332 (9306s)
+  epoch 0 batch 5000/6591 loss 0.3215 (11656s)
+  epoch 0 batch 6000/6591 loss 0.3093 (14010s)
+unixcoder_chrono seed 2 epoch 0 loss 0.3036 valid PR-AUC 0.4850 best 0.4850 (15698s)
+/opt/conda/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+  epoch 1 batch 0/6591 loss 0.2614 (2s)
+  epoch 1 batch 1000/6591 loss 0.2499 (2311s)
+  epoch 1 batch 2000/6591 loss 0.2419 (4650s)
+  epoch 1 batch 3000/6591 loss 0.2412 (6960s)
+  epoch 1 batch 4000/6591 loss 0.2400 (9280s)
+  epoch 1 batch 5000/6591 loss 0.2362 (11656s)
+  epoch 1 batch 6000/6591 loss 0.2374 (13970s)
+unixcoder_chrono seed 2 epoch 1 loss 0.2372 valid PR-AUC 0.5027 best 0.5027 (15666s)
+RESULT {"tag": "unixcoder_chrono", "model": "UniXcoder", "split": "chrono", "seed": 2, "epochs": 2, "n_train": 26364, "n_test": 22628, "valid_prauc": 0.5027105893427518, "threshold": 0.20850187674164775, "f1": 0.1337608795235914, "precision": 0.07475678443420379, "recall": 0.6347826086956522, "prauc": 0.09715832101338202, "rocauc": 0.8359491452622659, "vds": 0.9434782608695652, "pairs": 435, "P-C": 0.016091954022988506, "P-V": 0.6689655172413793, "P-B": 0.2942528735632184, "P-R": 0.020689655172413793}
+/opt/conda/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Some weights of RobertaForSequenceClassification were not initialized from the model checkpoint at microsoft/unixcoder-base and are newly initialized: ['classifier.out_proj.weight', 'classifier.dense.bias', 'classifier.out_proj.bias', 'classifier.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/opt/conda/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+  epoch 0 batch 0/6591 loss 0.9723 (1s)
+  epoch 0 batch 1000/6591 loss 0.4546 (2348s)
+  epoch 0 batch 2000/6591 loss 0.3882 (4708s)
+  epoch 0 batch 3000/6591 loss 0.3519 (7037s)
+  epoch 0 batch 4000/6591 loss 0.3299 (9387s)
+  epoch 0 batch 5000/6591 loss 0.3142 (11707s)
+  epoch 0 batch 6000/6591 loss 0.3071 (14071s)
+unixcoder_chrono seed 3 epoch 0 loss 0.3020 valid PR-AUC 0.4627 best 0.4627 (15738s)
+/opt/conda/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+  epoch 1 batch 0/6591 loss 0.4779 (3s)
+  epoch 1 batch 1000/6591 loss 0.2510 (2363s)
+  epoch 1 batch 2000/6591 loss 0.2460 (4679s)
+  epoch 1 batch 3000/6591 loss 0.2460 (7036s)
+  epoch 1 batch 4000/6591 loss 0.2457 (9407s)
+  epoch 1 batch 5000/6591 loss 0.2434 (11789s)
+  epoch 1 batch 6000/6591 loss 0.2403 (14151s)
+unixcoder_chrono seed 3 epoch 1 loss 0.2395 valid PR-AUC 0.5117 best 0.5117 (15858s)
+RESULT {"tag": "unixcoder_chrono", "model": "UniXcoder", "split": "chrono", "seed": 3, "epochs": 2, "n_train": 26364, "n_test": 22628, "valid_prauc": 0.5116717700160264, "threshold": 0.22315374583005912, "f1": 0.1378968253968254, "precision": 0.07782754759238522, "recall": 0.6043478260869565, "prauc": 0.09290308360368676, "rocauc": 0.8349019542466227, "vds": 0.9543478260869566, "pairs": 435, "P-C": 0.009195402298850575, "P-V": 0.6367816091954023, "P-B": 0.3333333333333333, "P-R": 0.020689655172413793}
