@@ -82,6 +82,7 @@ if __name__ == "__main__":
     conf = sum(len(set(tr_cls[trainview[m]] + [label[m]])) == 2 for m in seen)
     print(f"\n== view-level leakage: {len(seen)} of {len(te)} test functions ({len(seen)/len(te):.1%}) have a view that occurs in training; "
           f"{same} with the same label only, {conf} with a conflicting label; vulnerable among them: {sum(label[m] == 1 for m in seen)}")
+    json.dump([k for sp, k in seen], open("results/rq2_test_seen_in_train.json", "w"))
     os.makedirs("results", exist_ok=True)
     json.dump({"N": N, "classes": len(classes), "in_classes": in_cls, "mixed": len(mixed), "ceiling": best / N,
                "test_seen": len(seen), "test_total": len(te), "test_seen_same": same, "test_seen_conflict": conf},
