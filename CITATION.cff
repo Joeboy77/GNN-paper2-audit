@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this artefact, please cite it as below."
+title: "Does the Graph See the Fix? Artefact: auditing graph fidelity of GNN vulnerability detectors on C/C++ vulnerability-patch pairs"
+type: software
+authors:
+  - family-names: Adu-Manu
+    given-names: Kofi Sarpong
+    affiliation: "Department of Computer Science, University of Ghana"
+    email: ksadu-manu@ug.edu.gh
+  - family-names: Acheampong
+    given-names: Joseph
+    affiliation: "Department of Computer Science, University of Ghana"
+    email: acheampongjoseph470@gmail.com
+    orcid: "https://orcid.org/0009-0002-0152-9881"
+repository-code: "https://github.com/Joeboy77/GNN-paper2-audit"
+license: MIT
+doi: 10.5281/zenodo.25446343
+version: "1.0.0"
+date-released: "2026-12-20"
+keywords:
+  - vulnerability detection
+  - graph neural networks
+  - code property graphs
+  - reproducibility
