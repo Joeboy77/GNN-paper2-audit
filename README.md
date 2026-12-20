@@ -12,8 +12,6 @@ The study audits the inputs of two GNN vulnerability detectors for C/C++, ReVeal
 
 RQ1 and RQ2 need no training. RQ3 trains models on a GPU.
 
-The companion study on smart contract detectors is archived at [doi:10.5281/zenodo.25247688](https://doi.org/10.5281/zenodo.25247688).
-
 ## Repository layout
 
 | Path | Content |
@@ -83,6 +81,7 @@ The scripts are listed in the order of the paper. Each script states its inputs 
 | `inv_prep.py`, `inv_compare.py` | Risse and Böhme's transformations on VulnPatchPairs test functions; view comparison |
 | `check_tf2_codexglue.py` | Effect of the released `tf_2` ("reorder parameters") on the CodeXGLUE test set |
 | `plot_rq2.py` | Figures for RQ2 |
+| `rq2_dataset_views.py` | Equivalent views over all 207,337 usable PrimeVul functions: classes, label conflicts, dataset-level ceiling, test views that occur in training |
 
 ### RQ3 (does structure help?)
 
@@ -95,6 +94,8 @@ The scripts are listed in the order of the paper. Each script states its inputs 
 | `train_lm.py` | UniXcoder fine-tuning on the same splits and samples |
 | `reveal_phase2.py` | ReVeal's second stage (SMOTE and representation learning, ReVeal's own code and defaults) on the saved embeddings |
 | `plot_training.py`, `plot_rq3.py` | Training curves and RQ3 figures (saved to `results/figs/`) |
+| `review_checks.py` | Test positives, pair counts and a paired bootstrap of PR-AUC differences (edges vs no edges) |
+| `leak_check.py` | RQ3 scores with test functions removed whose view also occurs in training |
 
 Example runs:
 
@@ -119,11 +120,13 @@ docker run --rm --gpus all -v $PWD:/work -v ~/tools/ReVeal:/reveal -w /work reve
 
 | Paper | Result files |
 |---|---|
-| RQ1 coverage (Table 1) | `results/coverage_*.csv`, output of `coverage.py`, `rq1_bias2.py` |
-| RQ2 pairs (Table 2) | `results/rq2_*.csv` / `.txt`; feature level from `rq2_w2v.py` |
+| RQ1 coverage (Table 1) | `results/pv_pairs_coverage.csv`, `pv_full_coverage.csv.gz`, `vpp_coverage.csv`; partial parses in `partial_parse_identical.csv` |
+| RQ2 pairs (Table 2, Figure 2) | `results/rq2_pairs.csv`, `rq2_w2v.csv`, `vpp_rq2_pairs.csv` |
 | Classification of invisible fixes (Table 3) | `results/rq2_identical_full_bag.txt` |
-| Invariance (Table 4) | `results/vpp_invariance.csv` |
-| RQ3 (Table 5, Figure 1) | `results/rq3_runs.jsonl`, `rq3_baselines.jsonl`, `rq3_lm.jsonl`, `rq3_reveal.jsonl`, `rq3_runs_saved.jsonl` |
+| Equivalent views across the dataset | `results/rq2_dataset_views.json`, `rq2_dataset_views.log`, `rq2_test_seen_in_train.json` |
+| Invariance (Table 4) | `results/vpp_invariance.csv`, `vpp_inv_coverage.csv` |
+| Pair-level training and node order | `results/train_ggnn.*`, `train_devign.*`, `train_devign_lr1e-3_wd0.*` |
+| RQ3 (Table 5, Figures 3 and 4) | `results/rq3_runs.jsonl`, `rq3_baselines.jsonl`, `rq3_lm.jsonl`, `rq3_reveal.jsonl`, `rq3_runs_saved.jsonl`, `review_checks.txt`, `rq3_preds/` |
 | All numbers in the text | `docs/findings.md` |
 
 ## Changes to released code
